@@ -1,6 +1,8 @@
 package com.victorious.cam.pipeline
 
 import android.graphics.Bitmap
+import com.victorious.cam.capture.LiveFeed
+import com.victorious.cam.capture.LiveFrameSource
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -20,9 +22,18 @@ import java.util.concurrent.atomic.AtomicReference
 class FramePipeline(
     val width: Int = DEFAULT_WIDTH,
     val height: Int = DEFAULT_HEIGHT
-) {
+) : LiveFrameSource<Bitmap> {
     private val running = AtomicBoolean(false)
     private val latestBitmap = AtomicReference<Bitmap?>(null)
+
+    /** True once a real source frame (not the blank/placeholder) has been pushed. */
+    @Volatile
+    private var hasContent = false
+
+    override val isLive: Boolean
+        get() = running.get() && hasContent
+
+    override fun snapshot(): Bitmap? = latestFrame()
     private var thread: HandlerThread? = null
     private var handler: Handler? = null
 
@@ -35,6 +46,8 @@ class FramePipeline(
 
     fun start() {
         if (!running.compareAndSet(false, true)) return
+        hasContent = false
+        LiveFeed.registry.register(this)
         val t = HandlerThread("VictorCam-FramePipeline").also { it.start() }
         thread = t
         handler = Handler(t.looper)
@@ -51,7 +64,7 @@ class FramePipeline(
             try {
                 val blank = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
                 blank.eraseColor(Color.BLACK)
-                pushBitmap(blank)
+                storeFrame(blank)
                 blank.recycle()
             } catch (_: Throwable) {
                 // ignore on stubbed Bitmap
@@ -61,6 +74,8 @@ class FramePipeline(
 
     fun stop() {
         if (!running.compareAndSet(true, false)) return
+        LiveFeed.registry.unregister(this)
+        hasContent = false
         handler?.post {
             _producerSurface?.release()
             _producerSurface = null
@@ -77,6 +92,11 @@ class FramePipeline(
 
     /** Push a software-composited / still-image frame for preview and overlay. */
     fun pushBitmap(bitmap: Bitmap) {
+        storeFrame(bitmap)
+        hasContent = true
+    }
+
+    private fun storeFrame(bitmap: Bitmap) {
         val copy = bitmap.copy(Bitmap.Config.ARGB_8888, false)
         val previous = latestBitmap.getAndSet(copy)
         if (previous != null && previous !== copy && !previous.isRecycled) {
@@ -100,7 +120,8 @@ class FramePipeline(
             textAlign = Paint.Align.CENTER
         }
         canvas.drawText(label, width / 2f, height / 2f, paint)
-        pushBitmap(bmp)
+        storeFrame(bmp)
+        hasContent = false
         if (!bmp.isRecycled) bmp.recycle()
     }
 

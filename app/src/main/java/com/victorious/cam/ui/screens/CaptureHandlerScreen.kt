@@ -26,8 +26,10 @@ fun CaptureHandlerScreen(
     plan: CaptureOutputRouter.Plan,
     statusMessage: String,
     errorMessage: String?,
+    busy: Boolean,
+    liveFrameAvailable: Boolean,
     onPickMedia: () -> Unit,
-    onUseDemoFeed: () -> Unit,
+    onUseLiveFrame: () -> Unit,
     onCancel: () -> Unit
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
@@ -35,9 +37,9 @@ fun CaptureHandlerScreen(
             text = stringResource(R.string.capture_banner),
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Color(0xFF1F6FEB))
+                .background(Color(0xFF0B0F1A))
                 .padding(12.dp),
-            color = Color.White,
+            color = Color(0xFFFF2BD6),
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.SemiBold
         )
@@ -75,11 +77,25 @@ fun CaptureHandlerScreen(
                 Text(it, color = MaterialTheme.colorScheme.error)
             }
             Spacer(Modifier.height(8.dp))
-            Button(onClick = onPickMedia, modifier = Modifier.fillMaxWidth()) {
+            Button(onClick = onPickMedia, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.capture_pick))
             }
-            OutlinedButton(onClick = onUseDemoFeed, modifier = Modifier.fillMaxWidth()) {
+            OutlinedButton(
+                onClick = onUseLiveFrame,
+                enabled = !busy && liveFrameAvailable,
+                modifier = Modifier.fillMaxWidth()
+            ) {
                 Text(stringResource(R.string.capture_use_feed))
+            }
+            if (!liveFrameAvailable) {
+                Text(
+                    text = if (plan.isVideo) {
+                        stringResource(R.string.capture_feed_video_unsupported)
+                    } else {
+                        stringResource(R.string.capture_feed_unavailable)
+                    },
+                    style = MaterialTheme.typography.bodySmall
+                )
             }
             OutlinedButton(onClick = onCancel, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.capture_cancel))
