@@ -26,7 +26,8 @@
     <string name="screen_capture_notif_title">VictorCam screen capture</string>
     <string name="screen_capture_notif_text">Capturing a screen region for the virtual feed (user-owned / demo use).</string>
     <string name="hook_optin_title">Advanced: root / LSPosed Camera2 hook</string>
-    <string name="hook_optin_warnings">HARD WARNINGS\n\n• Root / LSPosed can brick or compromise your device.\n• This path is OFF by default and requires explicit opt-in.\n• User-owned content only — NOT for fraud, KYC/biometric bypass, or impersonation.\n• Banking, payment, government ID, and KYC apps are hard-denylisted and cannot be hooked.\n• Scope is per-app opt-in only.</string>
+    <string name="hook_optin_warnings">HARD WARNINGS\n\n• Root / LSPosed can brick or compromise your device.\n• This path is OFF by default and requires explicit opt-in.\n• User-owned content only — NOT for fraud, KYC/biometric bypass, or impersonation.\n• Banking, payment, government ID, and KYC apps are hard-denylisted and cannot be hooked.
+• Apps that embed an identity-verification SDK (Onfido, Jumio, Veriff, Persona, Sumsub and others) are refused too, whatever their package name.\n• Scope is per-app opt-in only.</string>
     <string name="hook_optin_open">Advanced LSPosed hook (optional)</string>
 
     <string name="feed_switch_title">VictorCam feed</string>
