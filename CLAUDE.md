@@ -1,6 +1,6 @@
 # CLAUDE.md — VictorCam
 
-Victorious Framework fleet app. Read this first, then [ARCHITECTURE.md](ARCHITECTURE.md) and [ROADMAP.md](ROADMAP.md). Next build item: ROADMAP C1.
+Victorious Framework fleet app. Read this first, then [ARCHITECTURE.md](ARCHITECTURE.md) and [ROADMAP.md](ROADMAP.md). Next build item: ROADMAP C2 (C1 done in #8).
 
 ## What it is
 

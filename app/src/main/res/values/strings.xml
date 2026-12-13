@@ -18,9 +18,11 @@
     <string name="capture_mode_image">Image capture request</string>
     <string name="capture_mode_video">Video capture request</string>
     <string name="capture_route_extra_output">Will write to EXTRA_OUTPUT:\n%1$s</string>
-    <string name="capture_route_result">No EXTRA_OUTPUT — result Intent will carry a thumbnail / content Uri.</string>
+    <string name="capture_route_result">No EXTRA_OUTPUT — VictorCam returns its own content Uri (and a thumbnail for stills).</string>
     <string name="capture_pick">Pick user-owned media</string>
-    <string name="capture_use_feed">Use demo feed placeholder</string>
+    <string name="capture_use_feed">Use current VictorCam feed frame</string>
+    <string name="capture_feed_unavailable">No live feed. Start a source in VictorCam to use its current frame.</string>
+    <string name="capture_feed_video_unsupported">Video requests take a clip you pick; the live feed answers still-photo requests only.</string>
     <string name="capture_cancel">Cancel</string>
 
     <string name="screen_capture_notif_title">VictorCam screen capture</string>
