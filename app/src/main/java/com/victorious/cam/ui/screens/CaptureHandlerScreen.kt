@@ -28,8 +28,11 @@ fun CaptureHandlerScreen(
     errorMessage: String?,
     busy: Boolean,
     liveFrameAvailable: Boolean,
+    clipSeconds: Int,
+    recording: Boolean,
     onPickMedia: () -> Unit,
     onUseLiveFrame: () -> Unit,
+    onStopRecording: () -> Unit,
     onCancel: () -> Unit
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
@@ -85,19 +88,26 @@ fun CaptureHandlerScreen(
                 enabled = !busy && liveFrameAvailable,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(stringResource(R.string.capture_use_feed))
-            }
-            if (!liveFrameAvailable) {
                 Text(
-                    text = if (plan.isVideo) {
-                        stringResource(R.string.capture_feed_video_unsupported)
+                    if (plan.isVideo) {
+                        stringResource(R.string.capture_record_feed, clipSeconds)
                     } else {
-                        stringResource(R.string.capture_feed_unavailable)
-                    },
-                    style = MaterialTheme.typography.bodySmall
+                        stringResource(R.string.capture_use_feed)
+                    }
                 )
             }
-            OutlinedButton(onClick = onCancel, modifier = Modifier.fillMaxWidth()) {
+            if (recording) {
+                Button(onClick = onStopRecording, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.capture_stop_recording))
+                }
+            }
+            if (plan.isVideo) {
+                Text(stringResource(R.string.capture_recording_note), style = MaterialTheme.typography.bodySmall)
+            }
+            if (!liveFrameAvailable) {
+                Text(stringResource(R.string.capture_feed_unavailable), style = MaterialTheme.typography.bodySmall)
+            }
+            OutlinedButton(onClick = onCancel, enabled = !recording, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.capture_cancel))
             }
         }
