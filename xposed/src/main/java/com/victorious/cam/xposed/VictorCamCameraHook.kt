@@ -18,6 +18,11 @@ class VictorCamCameraHook {
             log("VictorCam: skip hook for $packageName (gate/denylist)")
             return
         }
+        val decision = HookGate.evaluate(packageName, readApkPaths(lpparam))
+        if (!decision.allowed) {
+            log("VictorCam: refuse hook for $packageName (" + decision.reason + ")")
+            return
+        }
         val classLoader = readClassLoader(lpparam)
         try {
             hookImageReader(packageName, classLoader)
@@ -114,6 +119,15 @@ class VictorCamCameraHook {
         } catch (_: Throwable) {
             null
         }
+    }
+
+    /** Base + split APK paths from lpparam.appInfo; empty if unknown, which refuses (fail-closed). */
+    private fun readApkPaths(lpparam: Any): List<String> = try {
+        val info = lpparam.javaClass.getField("appInfo").get(lpparam) as? android.content.pm.ApplicationInfo
+        if (info == null) emptyList()
+        else listOfNotNull(info.sourceDir) + (info.splitSourceDirs?.toList() ?: emptyList())
+    } catch (_: Throwable) {
+        emptyList()
     }
 
     private fun readClassLoader(lpparam: Any): ClassLoader? = try {
