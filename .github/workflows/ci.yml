@@ -10,20 +10,29 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
           cache: gradle
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
         with:
           # Do not install obsolete `tools` package (removed from sdkmanager).
           packages: platform-tools platforms;android-35 build-tools;35.0.0
+
+      - name: Cache Robolectric android-all jars
+        # Robolectric downloads android-all-instrumented from Maven on first use; a flaky
+        # download failed unit tests on PR #4. Cache it between runs.
+        uses: actions/cache@v5
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ runner.os }}-4.14.1-sdk35
+          restore-keys: robolectric-${{ runner.os }}-
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
@@ -34,7 +43,10 @@ jobs:
         env:
           VICTORCAM_DEBUG_STORE_PASSWORD: ${{ secrets.VICTORCAM_DEBUG_STORE_PASSWORD }}
           VICTORCAM_DEBUG_KEY_PASSWORD: ${{ secrets.VICTORCAM_DEBUG_KEY_PASSWORD }}
-        run: ./gradlew assembleDebug test --stacktrace
+        # One retry of the tests only, for Robolectric/Maven download flakes; a real failure fails twice.
+        run: |
+          ./gradlew assembleDebug --stacktrace
+          ./gradlew test --stacktrace || { echo "::warning::unit tests failed once; retrying for download flakes"; ./gradlew test --stacktrace; }
 
       - name: Report debug signing cert
         run: |
@@ -42,7 +54,7 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK" | grep -E 'DN|SHA-256'
 
       - name: Upload debug APK for module pack
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: app-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
@@ -55,10 +67,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Download debug APK
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: app-debug-apk
           path: artifacts/apk
@@ -71,7 +83,7 @@ jobs:
             --out "$PWD/module-dist/victorcam-root-module.zip"
 
       - name: Upload module zip
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: victorcam-root-module
           path: module-dist/victorcam-root-module.zip
