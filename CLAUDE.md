@@ -1,0 +1,31 @@
+# CLAUDE.md — VictorCam
+
+Victorious Framework fleet app. Read this first, then [ARCHITECTURE.md](ARCHITECTURE.md) and [ROADMAP.md](ROADMAP.md). Next build item: ROADMAP C1.
+
+## What it is
+
+An OBS-style virtual camera feed for Android (`com.victorious.cam`, version 0.4.0-features-3, minSdk 26, target 35). Sources (video, image, loop, screen region, network stream, multi-feed mix) go through one `FramePipeline` with overlays, recording and scheduling. It answers the system camera intents through `CaptureHandlerActivity`. An optional `:xposed` module (root plus LSPosed) can substitute frames in apps the user allows. Intended use is privacy testing and streaming demos with the user's own content; not fraud, KYC or biometric bypass, or impersonation.
+
+## Build and test
+
+```bash
+./gradlew assembleDebug test
+```
+
+CI (`.github/workflows/ci.yml`) runs that and packages the optional root module. Debug signing is in `keystore/README.md`.
+
+## Where things live
+
+`app/src/main/java/com/victorious/cam/`: `pipeline/`, `feed/`, `network/` (RTMP, SRT over UDP, NDI-over-RTP), `screen/` (MediaProjection), `overlay/`, `record/`, `schedule/`, `library/`, `audio/` (virtual mic), `scrcpy/` (PC helper setup), `backup/`, `fleettheme/`, `ui/`. `xposed/` has `HookGate`, `HookDenylist`, `VictorCamCameraHook`, `SharedFrameTransport`. `module/` is the optional priv-app module; `docs/` covers SRT, NDI, scrcpy and the virtual mic.
+
+## Rules for working here
+
+- Never weaken the hook gate: explicit opt-in, per-app allow list, and `HookDenylist` refusing banking, payment, government-ID and KYC apps. Any change to it needs tests in `HookDenylistTest`.
+- Do not add features that hide root, spoof device integrity or target identity checks. The root module must not either (`module/README.md`).
+- The first-launch disclosure stays mandatory.
+- Keep the README's confidence table honest (SRT and NDI are partial).
+- Keep docs true to the code; label claims [Certain], [Likely] or [Guessing].
+- Open draft PRs. No releases unless the owner asks.
+
+---
+Victorious Framework · written 2026-12-12 from the code at 32f7fbe
