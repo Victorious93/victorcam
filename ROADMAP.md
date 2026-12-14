@@ -6,6 +6,7 @@ Victorious Framework · 2026-12-12. One PR per item. Draft PRs only; no release 
 |---|---|---|---|
 | C1 | ~~Refuse apps that embed identity-verification SDKs~~ Done in #8 | Package-name matching misses KYC SDKs inside other apps (ARCHITECTURE §4.1). | At hook time `HookGate` also refuses a target whose class loader holds known KYC or liveness SDK packages (Onfido, Jumio, Veriff, Persona, Sumsub, Socure, Incode, FaceTec and similar), with tests, and the allow-list screen shows why an app was refused. |
 | C1b | ~~Stock camera-intent path returns real output~~ Done in #9; video from the live feed done in #10 | The intent handler returned placeholder bytes and an unbacked Uri for "demo feed", and copied raw image bytes to EXTRA_OUTPUT. | JPEG output, live feed frame for stills, FileProvider results, tests (`docs/CAMERA_INTENT.md`). |
+| C1c | ~~Audio for live-feed clips~~ Done in #12 (AAC soundtrack file) | Live-feed clips had no sound. | Pick-an-AAC-file soundtrack muxed into the clip, looped/cut to length, tests. Capturing a source's own audio into the clip remains open. |
 | C2 | Device pass | No hardware verification. | Each source and the camera-intent handler checked on a phone, results recorded in `docs/`. |
 | C3 | Root module flash test | Untested on Magisk, KernelSU, APatch. | Install, boot and uninstall recorded for each. |
 | C4 | SRT via libsrt (optional) | Current SRT is TS over UDP. | Decide whether to vendor libsrt; if yes, caller and listener modes with tests. |
