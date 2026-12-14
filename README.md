@@ -36,7 +36,7 @@ An OBS-style **virtual camera feed** for Android (Camera2 / CameraX consumers). 
 | Multi-feed picture-in-picture | `MultiFeedMixer` composes two or more sources into the pipeline, overlays and recorder |
 | Phone camera / screen via scrcpy (optional, off by default) | Linux PC helper: scrcpy 2.x `--video-source=camera` or `display` plus v4l2loopback. Does **not** feed the on-device pipeline. See [docs/SCRCPY.md](docs/SCRCPY.md). |
 
-Overlays (text, logo, timestamp) are composited onto frames. Feed presets persist in Room. `CaptureHandlerActivity` handles the `IMAGE_CAPTURE`, `VIDEO_CAPTURE` and `STILL_IMAGE_CAMERA` camera intents. The code also contains recording, scheduling, backup and a read-only VictorLaunch fleet theme client.
+Overlays (text, logo, timestamp) are composited onto frames. Feed presets persist in Room. `CaptureHandlerActivity` handles the `IMAGE_CAPTURE`, `VIDEO_CAPTURE` and `STILL_IMAGE_CAMERA` camera intents. Stills come back as real JPEG files (to `EXTRA_OUTPUT` or a FileProvider Uri), and "Use current VictorCam feed frame" returns the live feed frame. `VIDEO_CAPTURE` records an MP4 clip from the live feed (no audio), with duration and size limits and a user stop. See [docs/CAMERA_INTENT.md](docs/CAMERA_INTENT.md). The code also contains recording, scheduling, backup and a read-only VictorLaunch fleet theme client.
 
 ### Network, SRT and NDI: what is real
 
@@ -54,6 +54,7 @@ Off by default. Cross-process frames use a versioned `SharedFrameTransport` with
 - Explicit in-app opt-in with hard warnings.
 - Per-app allow list only.
 - A **hardcoded denylist** refuses banking, payment, government-ID and KYC packages.
+- Before any hook is installed, the hook gate scans the app's APK for identity-verification, liveness, ID-document and bank-linking SDKs and **refuses** the app if it finds one (fail-closed). The advanced opt-in screen runs the same scan before an app is added. See [docs/HOOK_SAFETY.md](docs/HOOK_SAFETY.md).
 - System-wide virtual microphone injection: see [docs/VIRTUAL_MIC.md](docs/VIRTUAL_MIC.md) (the stock limitation is unchanged without root).
 
 ### Optional path: phone camera via scrcpy
