@@ -34,6 +34,15 @@ object CaptureMath {
         )
     }
 
+    /** Max long edge of a recorded live-feed clip. */
+    const val MAX_CLIP_EDGE = 1280
+
+    /** H.264 needs even dimensions: fit within [maxEdge], then round each side down to even (min 2). */
+    fun evenClipSize(width: Int, height: Int, maxEdge: Int = MAX_CLIP_EDGE): Size {
+        val fit = fitWithin(width, height, maxEdge)
+        return Size(maxOf(2, fit.width and 1.inv()), maxOf(2, fit.height and 1.inv()))
+    }
+
     /** Degrees to rotate for an EXIF orientation tag (mirrored variants rotate the same way, unflipped). */
     fun rotationForExif(orientation: Int): Int = when (orientation) {
         3, 4 -> 180

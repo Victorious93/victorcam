@@ -7,6 +7,7 @@ import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Bundle
 import android.provider.MediaStore
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -19,11 +20,16 @@ import androidx.lifecycle.lifecycleScope
 import com.victorious.cam.capture.CaptureEncoder
 import com.victorious.cam.capture.CaptureMath
 import com.victorious.cam.capture.CaptureOutputRouter
+import com.victorious.cam.capture.ClipEnd
+import com.victorious.cam.capture.ClipPlan
+import com.victorious.cam.capture.ClipRecordingLoop
 import com.victorious.cam.capture.LiveFeed
+import com.victorious.cam.record.FeedRecorder
 import com.victorious.cam.ui.screens.CaptureHandlerScreen
 import com.victorious.cam.ui.theme.VictorCamTheme
 import java.io.File
 import java.io.OutputStream
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -43,6 +49,9 @@ class CaptureHandlerActivity : ComponentActivity() {
     private var errorMessage by mutableStateOf<String?>(null)
     private var busy by mutableStateOf(false)
     private var liveFrameAvailable by mutableStateOf(false)
+    private var recording by mutableStateOf(false)
+    private var clipPlan = ClipPlan.fromIntent(0, 0L)
+    private val stopRequested = AtomicBoolean(false)
 
     private val pickMedia = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
         if (uri == null) {
@@ -59,7 +68,11 @@ class CaptureHandlerActivity : ComponentActivity() {
         @Suppress("DEPRECATION")
         val extraOutput = intent?.getParcelableExtra<Uri>(MediaStore.EXTRA_OUTPUT)
         plan = CaptureOutputRouter.plan(intent?.action, extraOutput)
-        liveFrameAvailable = !plan.isVideo && LiveFeed.registry.hasLiveFrame()
+        clipPlan = ClipPlan.fromIntent(
+            intent?.getIntExtra(MediaStore.EXTRA_DURATION_LIMIT, 0) ?: 0,
+            intent?.getLongExtra(MediaStore.EXTRA_SIZE_LIMIT, 0L) ?: 0L
+        )
+        liveFrameAvailable = LiveFeed.registry.hasLiveFrame()
         lifecycleScope.launch(Dispatchers.IO) { pruneShareCache() }
 
         setContent {
@@ -70,6 +83,9 @@ class CaptureHandlerActivity : ComponentActivity() {
                     errorMessage = errorMessage,
                     busy = busy,
                     liveFrameAvailable = liveFrameAvailable,
+                    clipSeconds = (clipPlan.durationMs / 1000L).toInt(),
+                    recording = recording,
+                    onStopRecording = { stopRequested.set(true) },
                     onPickMedia = { pickMedia.launch(CaptureOutputRouter.acceptedMimeTypes(plan.isVideo)) },
                     onUseLiveFrame = { deliverLiveFrame() },
                     onCancel = {
@@ -81,12 +97,21 @@ class CaptureHandlerActivity : ComponentActivity() {
         }
     }
 
+    override fun onDestroy() {
+        stopRequested.set(true) // end a running clip instead of recording into a closed screen
+        super.onDestroy()
+    }
+
     override fun onResume() {
         super.onResume()
-        liveFrameAvailable = !plan.isVideo && LiveFeed.registry.hasLiveFrame()
+        liveFrameAvailable = LiveFeed.registry.hasLiveFrame()
     }
 
     private fun deliverLiveFrame() {
+        if (plan.isVideo) {
+            recordLiveClip()
+            return
+        }
         val frame = LiveFeed.registry.snapshot()
         if (frame == null) {
             liveFrameAvailable = false
@@ -94,6 +119,68 @@ class CaptureHandlerActivity : ComponentActivity() {
             return
         }
         runDelivery { deliverStill(frame) }
+    }
+
+    /** Records the live feed to an MP4 (no audio), then hands it back like a picked clip. */
+    private fun recordLiveClip() {
+        if (busy) return
+        if (!LiveFeed.registry.hasLiveFrame()) {
+            liveFrameAvailable = false
+            errorMessage = "No live VictorCam feed. Start a source in VictorCam first, or pick a clip."
+            return
+        }
+        stopRequested.set(false)
+        recording = true
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        runDelivery("Recording from the live feed...") {
+            val file = newShareFile("mp4")
+            recordFeedTo(file)
+            deliverClip(file, "video/mp4")
+        }
+    }
+
+    private fun recordFeedTo(file: File) {
+        val first = LiveFeed.registry.snapshot() ?: throw IllegalStateException("The feed stopped")
+        val size = CaptureMath.evenClipSize(first.width, first.height)
+        first.recycle()
+        val recorder = FeedRecorder(this)
+        recorder.start(file, size.width, size.height)
+        val loop = ClipRecordingLoop<Bitmap>(
+            nowMs = { System.nanoTime() / 1_000_000L },
+            sleepMs = { Thread.sleep(it) },
+            nextFrame = { LiveFeed.registry.snapshot() },
+            push = { frame ->
+                recorder.pushFrame(frame)
+                frame.recycle()
+            },
+            sizeBytes = { file.length() }
+        )
+        val outcome = try {
+            loop.run(clipPlan) { stopRequested.get() }
+        } finally {
+            recorder.stop()
+        }
+        if (!outcome.usable) {
+            file.delete()
+            throw IllegalStateException(
+                if (outcome.end == ClipEnd.FEED_LOST) "The live feed stopped before any frame was recorded"
+                else "No frames were recorded"
+            )
+        }
+    }
+
+    /** Hands a finished clip in [file] (already in the share dir) to the caller. */
+    private fun deliverClip(file: File, mime: String): Intent? {
+        val target = plan.extraOutput
+        if (plan.mode == CaptureOutputRouter.Mode.WRITE_TO_EXTRA_OUTPUT && target != null) {
+            try {
+                file.inputStream().use { input -> openTarget(target).use { input.copyTo(it) } }
+            } finally {
+                file.delete()
+            }
+            return null
+        }
+        return resultIntent(file, mime)
     }
 
     private fun deliverPicked(source: Uri) {
@@ -113,11 +200,11 @@ class CaptureHandlerActivity : ComponentActivity() {
     }
 
     /** Runs I/O off the main thread, then sets the result and finishes, or shows the error. */
-    private fun runDelivery(work: suspend () -> Intent?) {
+    private fun runDelivery(message: String = "Preparing capture...", work: suspend () -> Intent?) {
         if (busy) return
         busy = true
         errorMessage = null
-        statusMessage = "Preparing capture..."
+        statusMessage = message
         lifecycleScope.launch {
             try {
                 val result = withContext(Dispatchers.IO) { work() }
@@ -128,6 +215,8 @@ class CaptureHandlerActivity : ComponentActivity() {
                 statusMessage = "Pick user-owned media to return as the capture."
             } finally {
                 busy = false
+                recording = false
+                window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             }
         }
     }
