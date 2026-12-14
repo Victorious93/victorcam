@@ -7,6 +7,7 @@ import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Bundle
 import android.provider.MediaStore
+import android.provider.OpenableColumns
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -24,6 +25,7 @@ import com.victorious.cam.capture.ClipEnd
 import com.victorious.cam.capture.ClipPlan
 import com.victorious.cam.capture.ClipRecordingLoop
 import com.victorious.cam.capture.LiveFeed
+import com.victorious.cam.record.ClipAudioMuxer
 import com.victorious.cam.record.FeedRecorder
 import com.victorious.cam.ui.screens.CaptureHandlerScreen
 import com.victorious.cam.ui.theme.VictorCamTheme
@@ -52,6 +54,9 @@ class CaptureHandlerActivity : ComponentActivity() {
     private var recording by mutableStateOf(false)
     private var clipPlan = ClipPlan.fromIntent(0, 0L)
     private val stopRequested = AtomicBoolean(false)
+    private val shareCounter = java.util.concurrent.atomic.AtomicInteger()
+    private var audioUri: Uri? = null
+    private var audioName by mutableStateOf<String?>(null)
 
     private val pickMedia = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
         if (uri == null) {
@@ -60,6 +65,27 @@ class CaptureHandlerActivity : ComponentActivity() {
         }
         deliverPicked(uri)
     }
+
+    private val pickAudio = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
+        if (uri == null) return@registerForActivityResult
+        lifecycleScope.launch {
+            val problem = withContext(Dispatchers.IO) { ClipAudioMuxer(this@CaptureHandlerActivity).probe(uri) }
+            if (problem != null) {
+                errorMessage = problem
+            } else {
+                errorMessage = null
+                audioUri = uri
+                audioName = withContext(Dispatchers.IO) { displayName(uri) }
+            }
+        }
+    }
+
+    private fun displayName(uri: Uri): String =
+        runCatching {
+            contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
+                if (it.moveToFirst()) it.getString(0) else null
+            }
+        }.getOrNull() ?: "audio file"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -85,6 +111,9 @@ class CaptureHandlerActivity : ComponentActivity() {
                     liveFrameAvailable = liveFrameAvailable,
                     clipSeconds = (clipPlan.durationMs / 1000L).toInt(),
                     recording = recording,
+                    audioName = audioName,
+                    onPickAudio = { pickAudio.launch("audio/*") },
+                    onClearAudio = { audioUri = null; audioName = null },
                     onStopRecording = { stopRequested.set(true) },
                     onPickMedia = { pickMedia.launch(CaptureOutputRouter.acceptedMimeTypes(plan.isVideo)) },
                     onUseLiveFrame = { deliverLiveFrame() },
@@ -135,7 +164,18 @@ class CaptureHandlerActivity : ComponentActivity() {
         runDelivery("Recording from the live feed...") {
             val file = newShareFile("mp4")
             recordFeedTo(file)
-            deliverClip(file, "video/mp4")
+            val sound = audioUri
+            if (sound == null) {
+                deliverClip(file, "video/mp4")
+            } else {
+                val withSound = newShareFile("mp4")
+                val merged = ClipAudioMuxer(this).merge(file, sound, withSound)
+                file.delete()
+                val result = merged.getOrElse {
+                    throw IllegalStateException("Could not add the soundtrack: " + (it.message ?: "unknown error"))
+                }
+                deliverClip(result, "video/mp4")
+            }
         }
     }
 
@@ -266,7 +306,7 @@ class CaptureHandlerActivity : ComponentActivity() {
     private fun shareDir(): File = File(cacheDir, SHARE_DIR).apply { mkdirs() }
 
     private fun newShareFile(ext: String): File =
-        File(shareDir(), "victorcam-${System.currentTimeMillis()}.${ext}")
+        File(shareDir(), "victorcam-${System.currentTimeMillis()}-${shareCounter.incrementAndGet()}.${ext}")
 
     private fun resultIntent(file: File, mime: String): Intent {
         val uri = FileProvider.getUriForFile(this, "${packageName}.captures", file)

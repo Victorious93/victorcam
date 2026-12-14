@@ -24,7 +24,10 @@
     <string name="capture_feed_unavailable">No live feed. Start a source in VictorCam to use its current frame.</string>
     <string name="capture_record_feed">Record %1$d s from the current VictorCam feed</string>
     <string name="capture_stop_recording">Stop and use the clip so far</string>
-    <string name="capture_recording_note">Clips from the feed have no audio.</string>
+    <string name="capture_recording_note">Clips from the feed have no sound unless you add an AAC audio file you own below.</string>
+    <string name="capture_audio_add">Add soundtrack (AAC audio file)</string>
+    <string name="capture_audio_selected">Soundtrack: %1$s</string>
+    <string name="capture_audio_clear">Remove soundtrack</string>
     <string name="capture_cancel">Cancel</string>
 
     <string name="screen_capture_notif_title">VictorCam screen capture</string>

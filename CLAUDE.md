@@ -1,6 +1,6 @@
 # CLAUDE.md — VictorCam
 
-Victorious Framework fleet app. Read this first, then [ARCHITECTURE.md](ARCHITECTURE.md) and [ROADMAP.md](ROADMAP.md). Next build item: ROADMAP C2 (C1 and C1b done). Camera-intent behaviour is in docs/CAMERA_INTENT.md.
+Victorious Framework fleet app. Read this first, then [ARCHITECTURE.md](ARCHITECTURE.md) and [ROADMAP.md](ROADMAP.md). Next build item: ROADMAP C2 (C1, C1b and C1c done). Camera-intent behaviour is in docs/CAMERA_INTENT.md.
 
 ## What it is
 
