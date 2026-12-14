@@ -30,6 +30,9 @@ fun CaptureHandlerScreen(
     liveFrameAvailable: Boolean,
     clipSeconds: Int,
     recording: Boolean,
+    audioName: String?,
+    onPickAudio: () -> Unit,
+    onClearAudio: () -> Unit,
     onPickMedia: () -> Unit,
     onUseLiveFrame: () -> Unit,
     onStopRecording: () -> Unit,
@@ -99,6 +102,16 @@ fun CaptureHandlerScreen(
             if (recording) {
                 Button(onClick = onStopRecording, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.capture_stop_recording))
+                }
+            }
+            if (plan.isVideo && audioName != null) {
+                Text(stringResource(R.string.capture_audio_selected, audioName), style = MaterialTheme.typography.bodyMedium)
+                OutlinedButton(onClick = onClearAudio, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.capture_audio_clear))
+                }
+            } else if (plan.isVideo) {
+                OutlinedButton(onClick = onPickAudio, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.capture_audio_add))
                 }
             }
             if (plan.isVideo) {

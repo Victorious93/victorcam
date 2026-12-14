@@ -25,3 +25,8 @@ Gates (identical to camera substitution):
 **High** for the gating logic (unit-tested).
 
 Stock limitation is **unchanged** when root is absent.
+
+
+## Soundtrack for camera-intent clips (stock)
+
+Video-capture clips recorded from the live feed can carry a user-chosen AAC audio file, muxed in without re-encoding. See `docs/CAMERA_INTENT.md`. This is not a system microphone.
