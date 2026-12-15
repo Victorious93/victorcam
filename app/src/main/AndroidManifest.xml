@@ -11,6 +11,9 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Live controller: floating bubble over other apps (user grants it in Settings), its foreground service. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
 
     <uses-feature
         android:name="android.hardware.camera"
@@ -74,6 +77,29 @@
             android:name=".screen.ScreenCaptureService"
             android:exported="false"
             android:foregroundServiceType="mediaProjection" />
+
+        <!-- Live controller: bubble + notification (foreground), Quick Settings tile, notification actions. -->
+        <service
+            android:name=".controller.LiveControllerService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Floating on-screen control for the user's own virtual camera feed (pause, blank, switch source, presets)." />
+        </service>
+        <service
+            android:name=".controller.FeedTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_feed"
+            android:label="@string/ctl_tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <receiver
+            android:name=".controller.ControllerActionReceiver"
+            android:exported="false" />
     
         <receiver
             android:name=".schedule.FeedSwitchReceiver"
