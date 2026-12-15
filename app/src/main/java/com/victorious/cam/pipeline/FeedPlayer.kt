@@ -79,6 +79,12 @@ class FeedPlayer(
 
     fun exoPlayer(): ExoPlayer? = player
 
+    /** Freeze playback in place (live controller). */
+    fun pause() { player?.pause() }
+
+    /** Continue after [pause]. */
+    fun resume() { player?.play() }
+
     private fun isNetworkKind(kind: StreamUrlClassifier.Kind): Boolean =
         kind == StreamUrlClassifier.Kind.RTMP ||
             kind == StreamUrlClassifier.Kind.RTSP ||
