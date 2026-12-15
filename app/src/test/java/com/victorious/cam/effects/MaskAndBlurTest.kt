@@ -21,7 +21,7 @@ class MaskAndBlurTest {
         val out = IntArray(4)
         MaskMath.toAlphaPixels(floatArrayOf(0f, 0.5f, 1f, Float.NaN), 0.5f, 0.1f, out)
         assertEquals(0, out[0])
-        assertEquals(128, out[1] ushr 24)
+        assertTrue((out[1] ushr 24) in 127..128) // midpoint, float rounding either way
         assertEquals(255, out[2] ushr 24)
         assertEquals(0, out[3])
         assertEquals(0, out[2] and 0xFFFFFF)
