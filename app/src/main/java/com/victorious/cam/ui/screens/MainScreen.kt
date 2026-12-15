@@ -52,6 +52,7 @@ import com.victorious.cam.library.FeedPreset
 import com.victorious.cam.network.NetworkStreamFeedSource
 import com.victorious.cam.scrcpy.ScrcpyFeedSource
 import com.victorious.cam.scrcpy.ScrcpyPrefs
+import com.victorious.cam.effects.EffectsController
 import com.victorious.cam.overlay.OverlayCompositor
 import com.victorious.cam.overlay.OverlayConfig
 import com.victorious.cam.overlay.OverlayPosition
@@ -68,7 +69,7 @@ fun MainScreen(
 ) {
     val context = LocalContext.current
     remember { ScrcpyPrefs(context).also { it.restoreToGate() } }
-    val pipeline = remember { FramePipeline() }
+    val pipeline = remember { FramePipeline().also { EffectsController.get(context).attach(it) } }
     val sources = remember {
         FeedSourceFactory.all(context).also { FeedSourceFactory.bindAll(it, pipeline) }
     }
@@ -121,7 +122,7 @@ fun MainScreen(
                 val frame = pipeline.latestFrame()
                 if (frame != null && overlay.anyEnabled()) {
                     val composed = compositor.compose(frame, overlay)
-                    pipeline.pushBitmap(composed)
+                    pipeline.pushComposited(composed)
                     if (!composed.isRecycled && composed !== frame) composed.recycle()
                 }
                 delay(1000L)
@@ -182,6 +183,8 @@ fun MainScreen(
 
         Text("Overlays", style = MaterialTheme.typography.titleMedium)
         OverlayToggles(overlay) { overlay = it }
+
+        EffectsPanel(pipeline = pipeline)
 
         Text(stringResource(R.string.preview), style = MaterialTheme.typography.titleMedium)
         FeedPreview(pipeline = pipeline, label = selected.displayName)
