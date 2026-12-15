@@ -40,6 +40,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.victorious.cam.R
+import com.victorious.cam.controller.FeedBindings
+import com.victorious.cam.controller.LiveController
+import com.victorious.cam.controller.LiveControllerCard
+import com.victorious.cam.controller.LiveControllerHostEffect
+import com.victorious.cam.controller.SourceFields
 import com.victorious.cam.feed.FeedSource
 import com.victorious.cam.feed.FeedSourceFactory
 import com.victorious.cam.feed.ImageFeedSource
@@ -90,6 +95,24 @@ fun MainScreen(
     }
     val presets by repo.observePresets().collectAsState(initial = emptyList())
 
+    // Live controller (bubble, tile, notification): lets it drive this screen's feed while another app is in front.
+    LiveControllerHostEffect(
+        remember {
+            FeedBindings(
+                pipeline = pipeline,
+                sources = sources,
+                getSelected = { selected },
+                setSelected = { selected = it; status = it.statusLine(); error = null },
+                getFields = { SourceFields(mediaUri, networkUrl, cropCsv) },
+                setFields = { mediaUri = it.mediaUri; networkUrl = it.networkUrl; cropCsv = it.cropCsv },
+                getOverlay = { overlay },
+                setOverlay = { overlay = it },
+                applyConfig = { s, f -> applyConfig(s, f.mediaUri, f.networkUrl, f.cropCsv) },
+                onStatus = { st, err -> status = st; error = err }
+            )
+        }
+    )
+
     val projectionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
@@ -119,7 +142,7 @@ fun MainScreen(
         val job = scope.launch {
             while (true) {
                 val frame = pipeline.latestFrame()
-                if (frame != null && overlay.anyEnabled()) {
+                if (frame != null && overlay.anyEnabled() && !LiveController.isFrozen()) {
                     val composed = compositor.compose(frame, overlay)
                     pipeline.pushBitmap(composed)
                     if (!composed.isRecycled && composed !== frame) composed.recycle()
@@ -317,6 +340,8 @@ fun MainScreen(
             }
         }
 
+        LiveControllerCard()
+
         Spacer(Modifier.height(8.dp))
         OutlinedButton(onClick = onOpenScrcpySetup, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.scrcpy_setup_open))
@@ -364,7 +389,7 @@ private fun SourceRow(source: FeedSource, selected: Boolean, onSelect: () -> Uni
     }
 }
 
-private fun applyConfig(
+internal fun applyConfig(
     source: FeedSource,
     mediaUri: String,
     networkUrl: String,

@@ -1,6 +1,6 @@
 # CLAUDE.md — VictorCam
 
-Victorious Framework fleet app. Read this first, then [ARCHITECTURE.md](ARCHITECTURE.md) and [ROADMAP.md](ROADMAP.md). Next build item: ROADMAP C2 (C1, C1b and C1c done). Camera-intent behaviour is in docs/CAMERA_INTENT.md.
+Victorious Framework fleet app. Read this first, then [ARCHITECTURE.md](ARCHITECTURE.md) and [ROADMAP.md](ROADMAP.md). Next build item: ROADMAP C2 (C1, C1b and C1c done). Camera-intent behaviour is in docs/CAMERA_INTENT.md. The live controller (bubble, tile, notification, quick presets) is in `controller/` and docs/LIVE_CONTROLLER.md; new features add quick-preset settings through `PresetSettingsRegistry`.
 
 ## What it is
 
@@ -16,7 +16,7 @@ CI (`.github/workflows/ci.yml`) runs that and packages the optional root module.
 
 ## Where things live
 
-`app/src/main/java/com/victorious/cam/`: `pipeline/`, `feed/`, `network/` (RTMP, SRT over UDP, NDI-over-RTP), `screen/` (MediaProjection), `overlay/`, `record/`, `schedule/`, `library/`, `audio/` (virtual mic), `scrcpy/` (PC helper setup), `backup/`, `fleettheme/`, `ui/`. `xposed/` has `HookGate`, `HookDenylist`, `VictorCamCameraHook`, `SharedFrameTransport`. `module/` is the optional priv-app module; `docs/` covers SRT, NDI, scrcpy and the virtual mic.
+`app/src/main/java/com/victorious/cam/`: `pipeline/`, `feed/`, `network/` (RTMP, SRT over UDP, NDI-over-RTP), `screen/` (MediaProjection), `overlay/`, `record/`, `schedule/`, `library/`, `audio/` (virtual mic), `controller/` (live controller), `scrcpy/` (PC helper setup), `backup/`, `fleettheme/`, `ui/`. `xposed/` has `HookGate`, `HookDenylist`, `VictorCamCameraHook`, `SharedFrameTransport`. `module/` is the optional priv-app module; `docs/` covers SRT, NDI, scrcpy and the virtual mic.
 
 ## Rules for working here
 
