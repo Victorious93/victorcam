@@ -7,7 +7,7 @@ import com.victorious.cam.feed.FeedSourceKind
 import com.victorious.cam.feed.toDefaultId
 import com.victorious.cam.overlay.OverlayConfig
 import com.victorious.cam.pipeline.FramePipeline
-import com.victorious.cam.screen.ScreenRegionFeedSource
+import com.victorious.cam.feed.ScreenRegionFeedSource
 
 /**
  * The main screen's state, handed over as accessors so [PipelineFeedHost] never owns UI state.
