@@ -16,3 +16,22 @@ Apache License, Version 2.0:
 scrcpy is not vendored or redistributed in this repository. Only instructions
 and a wrapper that calls a scrcpy binary already present on the operator's
 Linux PC are included.
+
+RootEncoder
+-----------
+The app links RootEncoder for stream-out (RTMP, SRT and RTSP push), fetched
+from JitPack as com.github.pedroSG94.RootEncoder:library:2.6.1:
+
+    https://github.com/pedroSG94/RootEncoder
+
+RootEncoder is copyright Pedro Sanchez (pedroSG94) and contributors, and is
+licensed under the Apache License, Version 2.0:
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+MediaMTX and ffmpeg
+-------------------
+scripts/victorcam-receive.sh and scripts/victorcam-receive.ps1 call a
+user-installed ffmpeg (LGPL/GPL, https://ffmpeg.org) and, optionally, MediaMTX
+(MIT, https://github.com/bluenviron/mediamtx). Neither is vendored or
+redistributed in this repository.

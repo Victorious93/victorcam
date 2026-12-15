@@ -318,6 +318,7 @@ fun MainScreen(
         }
 
         Spacer(Modifier.height(8.dp))
+        com.victorious.cam.streamout.StreamOutPanel()
         OutlinedButton(onClick = onOpenScrcpySetup, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.scrcpy_setup_open))
         }
