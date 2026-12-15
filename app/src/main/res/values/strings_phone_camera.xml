@@ -3,7 +3,7 @@
     <string name="phone_camera_title">Phone camera + PiP</string>
     <string name="phone_camera_open">Phone camera + picture-in-picture</string>
     <string name="phone_camera_permission_title">Camera permission</string>
-    <string name="phone_camera_permission_body">VictorCam needs the camera to use this phone's own camera as a feed source. Frames stay on this phone: they go only into VictorCam's preview and to apps you send VictorCam output to.</string>
+    <string name="phone_camera_permission_body">VictorCam needs the camera to use this phone\'s own camera as a feed source. The camera feed goes only into VictorCam\'s preview and the outputs you choose.</string>
     <string name="phone_camera_permission_blocked">Camera access is turned off for VictorCam. Turn it on in App info, Permissions, Camera, then come back.</string>
     <string name="phone_camera_permission_allow">Allow camera</string>
     <string name="phone_camera_permission_settings">Open app settings</string>
