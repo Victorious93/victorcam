@@ -10,6 +10,7 @@ import com.victorious.cam.data.DisclosurePrefs
 import com.victorious.cam.ui.screens.AdvancedHookOptInScreen
 import com.victorious.cam.ui.screens.DisclosureScreen
 import com.victorious.cam.ui.screens.MainScreen
+import com.victorious.cam.ui.screens.PhoneCameraScreen
 import com.victorious.cam.ui.screens.ScrcpySetupScreen
 
 object Routes {
@@ -17,6 +18,7 @@ object Routes {
     const val MAIN = "main"
     const val ADVANCED_HOOK = "advanced_hook"
     const val SCRCPY_SETUP = "scrcpy_setup"
+    const val PHONE_CAMERA = "phone_camera"
 }
 
 @Composable
@@ -40,11 +42,15 @@ fun VictorCamNav() {
         composable(Routes.MAIN) {
             MainScreen(
                 onOpenAdvancedHook = { nav.navigate(Routes.ADVANCED_HOOK) },
-                onOpenScrcpySetup = { nav.navigate(Routes.SCRCPY_SETUP) }
+                onOpenScrcpySetup = { nav.navigate(Routes.SCRCPY_SETUP) },
+                onOpenPhoneCamera = { nav.navigate(Routes.PHONE_CAMERA) }
             )
         }
         composable(Routes.ADVANCED_HOOK) {
             AdvancedHookOptInScreen(onBack = { nav.popBackStack() })
+        }
+        composable(Routes.PHONE_CAMERA) {
+            PhoneCameraScreen(onBack = { nav.popBackStack() })
         }
         composable(Routes.SCRCPY_SETUP) {
             ScrcpySetupScreen(onBack = { nav.popBackStack() })

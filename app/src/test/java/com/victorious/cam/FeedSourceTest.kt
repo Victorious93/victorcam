@@ -18,9 +18,9 @@ import org.junit.Test
 class FeedSourceTest {
 
     @Test
-    fun factoryCreatesSevenSources() {
+    fun factoryCreatesEightSources() {
         val all = FeedSourceFactory.all(context = null)
-        assertEquals(7, all.size)
+        assertEquals(8, all.size)
         assertEquals(
             setOf(
                 "video_file",
@@ -29,7 +29,8 @@ class FeedSourceTest {
                 "screen_region",
                 "network_stream",
                 "scrcpy_camera",
-                "scrcpy_screen_mirror"
+                "scrcpy_screen_mirror",
+                "phone_camera"
             ),
             all.map { it.id }.toSet()
         )
