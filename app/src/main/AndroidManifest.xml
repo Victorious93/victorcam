@@ -11,6 +11,9 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Stream-out foreground service (network push / local preview; mic only when the user turns it on). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
 
     <uses-feature
         android:name="android.hardware.camera"
@@ -74,6 +77,11 @@
             android:name=".screen.ScreenCaptureService"
             android:exported="false"
             android:foregroundServiceType="mediaProjection" />
+
+        <service
+            android:name=".streamout.StreamOutService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync|microphone" />
     
         <receiver
             android:name=".schedule.FeedSwitchReceiver"

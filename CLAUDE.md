@@ -1,6 +1,6 @@
 # CLAUDE.md — VictorCam
 
-Victorious Framework fleet app. Read this first, then [ARCHITECTURE.md](ARCHITECTURE.md) and [ROADMAP.md](ROADMAP.md). Next build item: ROADMAP C2 (C1, C1b and C1c done). Camera-intent behaviour is in docs/CAMERA_INTENT.md.
+Victorious Framework fleet app. Read this first, then [ARCHITECTURE.md](ARCHITECTURE.md) and [ROADMAP.md](ROADMAP.md). Next build item: ROADMAP C2 (C1, C1b and C1c done). Camera-intent behaviour is in docs/CAMERA_INTENT.md. Stream-out (RTMP/SRT/RTSP push, local MJPEG preview, PC helper) is in docs/STREAM_OUT.md.
 
 ## What it is
 
@@ -16,7 +16,7 @@ CI (`.github/workflows/ci.yml`) runs that and packages the optional root module.
 
 ## Where things live
 
-`app/src/main/java/com/victorious/cam/`: `pipeline/`, `feed/`, `network/` (RTMP, SRT over UDP, NDI-over-RTP), `screen/` (MediaProjection), `overlay/`, `record/`, `schedule/`, `library/`, `audio/` (virtual mic), `scrcpy/` (PC helper setup), `backup/`, `fleettheme/`, `ui/`. `xposed/` has `HookGate`, `HookDenylist`, `VictorCamCameraHook`, `SharedFrameTransport`. `module/` is the optional priv-app module; `docs/` covers SRT, NDI, scrcpy and the virtual mic.
+`app/src/main/java/com/victorious/cam/`: `pipeline/`, `feed/`, `network/` (RTMP, SRT over UDP, NDI-over-RTP), `screen/` (MediaProjection), `overlay/`, `record/`, `schedule/`, `library/`, `audio/` (virtual mic), `scrcpy/` (PC helper setup), `streamout/` (RootEncoder push, MJPEG preview, foreground service, main-screen card), `backup/`, `fleettheme/`, `ui/`. `xposed/` has `HookGate`, `HookDenylist`, `VictorCamCameraHook`, `SharedFrameTransport`. `module/` is the optional priv-app module; `docs/` covers SRT, NDI, scrcpy and the virtual mic.
 
 ## Rules for working here
 
@@ -25,6 +25,7 @@ CI (`.github/workflows/ci.yml`) runs that and packages the optional root module.
 - The first-launch disclosure stays mandatory.
 - Keep the README's confidence table honest (SRT and NDI are partial).
 - Keep docs true to the code; label claims [Certain], [Likely] or [Guessing].
+- Never log or persist stream keys or SRT passphrases; show `StreamTarget.displayUrl` only.
 - Open draft PRs. No releases unless the owner asks.
 
 ---

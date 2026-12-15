@@ -14,6 +14,7 @@ Victorious Framework · written 2026-12-12 from the code at 32f7fbe. Labels: [Ce
 ```
 sources: ExoPlayer (file, loop, network) · bitmap · MediaProjection region · MultiFeedMixer
         └──▶ FramePipeline ──▶ OverlayCompositor ──▶ preview · recorder · CaptureHandlerActivity result
+                                   ├──▶ LiveFeed ──▶ streamout: RootEncoder RTMP/SRT/RTSP push · MJPEG LAN preview
                                    └──▶ SharedFrameTransport (versioned, backpressure) ──▶ :xposed hook in allowed apps
 ```
 
@@ -32,6 +33,6 @@ The scrcpy path is separate: a Linux helper turns the phone's camera or screen i
 
 1. **[Certain] The denylist matches package names only** (an exact list plus tokens such as `bank`, `wallet`, `kyc`). [Likely] Apps that embed an identity-verification SDK under an unrelated package name (for example ride-share driver, delivery, dating or exchange apps that run selfie or ID checks) pass the check, so the stated "not for KYC bypass" rule is not fully enforced. See ROADMAP C1.
 2. **[Certain] No device-testing claims** in the README; nothing is verified on hardware.
-3. **[Certain] SRT is MPEG-TS over UDP, not full libsrt; native NDI is not available** (`docs/SRT.md`, `docs/NDI.md`).
+3. **[Certain] SRT ingest is MPEG-TS over UDP, not full libsrt (SRT output uses RootEncoder, see docs/STREAM_OUT.md); native NDI is not available** (`docs/SRT.md`, `docs/NDI.md`).
 4. **[Certain] Root module not flash-tested** (per `module/README.md` scope; no test record in the repo).
 5. **[Certain] No release published.**

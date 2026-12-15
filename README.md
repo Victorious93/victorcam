@@ -38,6 +38,10 @@ An OBS-style **virtual camera feed** for Android (Camera2 / CameraX consumers). 
 
 Overlays (text, logo, timestamp) are composited onto frames. Feed presets persist in Room. `CaptureHandlerActivity` handles the `IMAGE_CAPTURE`, `VIDEO_CAPTURE` and `STILL_IMAGE_CAMERA` camera intents. Stills come back as real JPEG files (to `EXTRA_OUTPUT` or a FileProvider Uri), and "Use current VictorCam feed frame" returns the live feed frame. `VIDEO_CAPTURE` records an MP4 clip from the live feed (no audio), with duration and size limits and a user stop. See [docs/CAMERA_INTENT.md](docs/CAMERA_INTENT.md). The code also contains recording, scheduling, backup and a read-only VictorLaunch fleet theme client.
 
+### Stream out (RTMP / SRT / RTSP) and local preview
+
+The main screen's **Stream out** card pushes the live feed to OBS, a media server or a PC over RTMP(S), SRT (caller, optional AES passphrase) or RTSP(S), with auto-reconnect, using [RootEncoder](https://github.com/pedroSG94/RootEncoder) (Apache-2.0). A **local preview** serves the feed as MJPEG over Wi-Fi behind a per-session key. PC helpers `scripts/victorcam-receive.sh` and `.ps1` print OBS Media Source settings, or use ffmpeg to play, record or feed a Linux v4l2loopback webcam. Not device-tested yet. See [docs/STREAM_OUT.md](docs/STREAM_OUT.md).
+
 ### Network, SRT and NDI: what is real
 
 | Scheme | Implementation | Confidence |
@@ -100,7 +104,7 @@ cd victorcam
 
 ## Permissions
 
-`CAMERA`, `RECORD_AUDIO`, `INTERNET`, `READ_MEDIA_VIDEO`, `READ_MEDIA_IMAGES`, `FOREGROUND_SERVICE` (media projection), `POST_NOTIFICATIONS`, `SCHEDULE_EXACT_ALARM` and `RECEIVE_BOOT_COMPLETED`. The `:xposed` module needs root and LSPosed and is optional.
+`CAMERA`, `RECORD_AUDIO`, `INTERNET`, `READ_MEDIA_VIDEO`, `READ_MEDIA_IMAGES`, `FOREGROUND_SERVICE` (media projection; data sync and microphone for stream-out), `POST_NOTIFICATIONS`, `SCHEDULE_EXACT_ALARM` and `RECEIVE_BOOT_COMPLETED`. The `:xposed` module needs root and LSPosed and is optional.
 
 ---
 
