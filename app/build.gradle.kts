@@ -121,6 +121,11 @@ dependencies {
     implementation("androidx.camera:camera-lifecycle:1.4.0")
     implementation("androidx.camera:camera-view:1.4.0")
 
+    // Effects engine: on-device person segmentation for background blur/replace.
+    // LiteRT (TensorFlow Lite) is Apache 2.0, has no network or telemetry dependency, and its
+    // native libraries are 16 KB page aligned. The bundled model is in assets/models.
+    implementation("com.google.ai.edge.litert:litert:1.4.0")
+
     implementation("androidx.core:core-ktx:1.15.0")
 
     debugImplementation("androidx.compose.ui:ui-tooling")

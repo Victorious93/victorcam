@@ -16,3 +16,20 @@ Apache License, Version 2.0:
 scrcpy is not vendored or redistributed in this repository. Only instructions
 and a wrapper that calls a scrcpy binary already present on the operator's
 Linux PC are included.
+
+LiteRT (TensorFlow Lite runtime)
+--------------------------------
+The app depends on com.google.ai.edge.litert:litert, copyright Google LLC and
+the TensorFlow authors, licensed under the Apache License, Version 2.0:
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+MediaPipe Selfie Segmentation model
+-----------------------------------
+app/src/main/assets/models/selfie_segmenter.tflite is the MediaPipe Selfie
+Segmentation model by Google (model card: Tingbo Hou, Siargey Pisarchyk,
+Karthik Raveendran; May 6, 2021), licensed under the Apache License,
+Version 2.0. Source:
+
+    https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite
+    https://storage.googleapis.com/mediapipe-assets/Model%20Card%20MediaPipe%20Selfie%20Segmentation.pdf

@@ -34,6 +34,7 @@ An OBS-style **virtual camera feed** for Android (Camera2 / CameraX consumers). 
 | Screen region | MediaProjection + foreground service + crop rectangle |
 | Network stream | RTSP / HTTP(S) / HLS / RTMP; SRT as MPEG-TS over UDP; NDI-over-RTP fallback |
 | Multi-feed picture-in-picture | `MultiFeedMixer` composes two or more sources into the pipeline, overlays and recorder |
+| Effects engine | Background blur or replace (colour or image) with on-device segmentation, colour presets and `.cube` LUTs, zoom, pan, rotate, mirror, with an on/off switch. Streaming effects only: no face swap. See [docs/EFFECTS.md](docs/EFFECTS.md). |
 | Phone camera / screen via scrcpy (optional, off by default) | Linux PC helper: scrcpy 2.x `--video-source=camera` or `display` plus v4l2loopback. Does **not** feed the on-device pipeline. See [docs/SCRCPY.md](docs/SCRCPY.md). |
 
 Overlays (text, logo, timestamp) are composited onto frames. Feed presets persist in Room. `CaptureHandlerActivity` handles the `IMAGE_CAPTURE`, `VIDEO_CAPTURE` and `STILL_IMAGE_CAMERA` camera intents. Stills come back as real JPEG files (to `EXTRA_OUTPUT` or a FileProvider Uri), and "Use current VictorCam feed frame" returns the live feed frame. `VIDEO_CAPTURE` records an MP4 clip from the live feed (no audio), with duration and size limits and a user stop. See [docs/CAMERA_INTENT.md](docs/CAMERA_INTENT.md). The code also contains recording, scheduling, backup and a read-only VictorLaunch fleet theme client.
