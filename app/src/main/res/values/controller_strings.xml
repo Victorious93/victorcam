@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ctl_card_title">Live controller</string>
+    <string name="ctl_card_body">A floating bubble over other apps, a notification and a Quick Settings tile to pause, blank or switch the feed, plus five quick presets. For your own content, privacy testing and demos only.</string>
+    <string name="ctl_overlay_why">The bubble needs "Display over other apps". Without it the notification and tile still work.</string>
+    <string name="ctl_overlay_grant">Allow display over other apps</string>
+    <string name="ctl_notif_grant">Allow notifications</string>
+    <string name="ctl_show_controller">Show live controller</string>
+    <string name="ctl_hide_controller">Hide live controller</string>
+    <string name="ctl_tile_hint">Add the VictorCam tile from your Quick Settings edit screen to pause or resume the feed from anywhere.</string>
+    <string name="ctl_presets">Quick presets</string>
+    <string name="ctl_presets_hint">Tap to load. Long-press to save the current setup.</string>
+    <string name="ctl_slot_empty">Preset %1$d (empty)</string>
+    <string name="ctl_slot_empty_short">(empty)</string>
+    <string name="ctl_save">Save</string>
+    <string name="ctl_load">Load</string>
+    <string name="ctl_clear">Clear</string>
+    <string name="ctl_sources">Source</string>
+    <string name="ctl_pause">Pause</string>
+    <string name="ctl_resume">Resume</string>
+    <string name="ctl_blank">Blank</string>
+    <string name="ctl_unblank">Unblank</string>
+    <string name="ctl_close">Close</string>
+    <string name="ctl_hide">Hide</string>
+    <string name="ctl_open_app">Open VictorCam</string>
+    <string name="ctl_panel_title">VictorCam controller</string>
+    <string name="ctl_bubble_desc">VictorCam controller bubble</string>
+    <string name="ctl_notif_title">VictorCam controller</string>
+    <string name="ctl_channel">Live controller</string>
+    <string name="ctl_tile_label">VictorCam feed</string>
+</resources>
