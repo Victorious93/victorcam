@@ -12,7 +12,8 @@ Victorious Framework · written 2026-12-12 from the code at 32f7fbe. Labels: [Ce
 ## 2. Frame flow
 
 ```
-sources: ExoPlayer (file, loop, network) · bitmap · MediaProjection region · MultiFeedMixer
+sources: ExoPlayer (file, loop, network) · bitmap · MediaProjection region · MultiFeedMixer · phone camera (CameraX)
+         · TwoLayerSceneSource (camera + media PiP; docs/PHONE_CAMERA.md)
         └──▶ FramePipeline ──▶ OverlayCompositor ──▶ preview · recorder · CaptureHandlerActivity result
                                    └──▶ SharedFrameTransport (versioned, backpressure) ──▶ :xposed hook in allowed apps
 ```
