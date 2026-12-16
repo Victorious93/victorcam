@@ -26,7 +26,8 @@ The scrcpy path is separate: a Linux helper turns the phone's camera or screen i
 - `MainActivity` (launcher).
 - `CaptureHandlerActivity`: answers `IMAGE_CAPTURE`, `VIDEO_CAPTURE` and `STILL_IMAGE_CAMERA`, so another app's "take a photo" request can be answered with feed content if the user picks VictorCam.
 - `FleetThemeChangedReceiver`: exported; only refreshes the theme.
-- Permissions: camera, microphone, internet, media images and video, media-projection foreground service, notifications, exact alarms, boot completed.
+- `LiveControllerService` (foreground, `specialUse`), `FeedTileService` (Quick Settings tile), `ControllerActionReceiver` (not exported): the live controller, see docs/LIVE_CONTROLLER.md.
+- Permissions: camera, microphone, internet, media images and video, media-projection foreground service, notifications, exact alarms, boot completed, display over other apps (user-granted), special-use foreground service.
 - `:xposed` declares an empty default scope; the user adds apps in LSPosed, and `HookGate` also needs the in-app opt-in and allow-list entry, and refuses anything `HookDenylist.isDenied` matches.
 
 ## 4. Known gaps
