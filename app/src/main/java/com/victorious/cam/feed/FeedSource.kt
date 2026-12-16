@@ -43,7 +43,9 @@ enum class FeedSourceKind {
      * Optional PC-side path: phone screen-mirror via scrcpy + v4l2loopback.
      * Does not push frames into the on-device [FramePipeline].
      */
-    SCRCPY_SCREEN_MIRROR
+    SCRCPY_SCREEN_MIRROR,
+    /** This phone's own camera through CameraX, in VictorCam's process (camera/ package). */
+    PHONE_CAMERA
 }
 
 fun FeedSourceKind.toDefaultId(): String = when (this) {
@@ -55,4 +57,5 @@ fun FeedSourceKind.toDefaultId(): String = when (this) {
     FeedSourceKind.MULTI_FEED_MIX -> "multi_feed_mix"
     FeedSourceKind.SCRCPY_CAMERA -> "scrcpy_camera"
     FeedSourceKind.SCRCPY_SCREEN_MIRROR -> "scrcpy_screen_mirror"
+    FeedSourceKind.PHONE_CAMERA -> "phone_camera"
 }
