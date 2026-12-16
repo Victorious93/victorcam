@@ -14,7 +14,7 @@ Victorious Framework · written 2026-12-12 from the code at 32f7fbe. Labels: [Ce
 ```
 sources: ExoPlayer (file, loop, network) · bitmap · MediaProjection region · MultiFeedMixer · phone camera (CameraX)
          · TwoLayerSceneSource (camera + media PiP; docs/PHONE_CAMERA.md)
-        └──▶ FramePipeline ──▶ OverlayCompositor ──▶ preview · recorder · CaptureHandlerActivity result
+        └──▶ FramePipeline ─(optional FrameProcessor: effects)─▶ OverlayCompositor ──▶ preview · recorder · CaptureHandlerActivity result
                                    ├──▶ LiveFeed ──▶ streamout: RootEncoder RTMP/SRT/RTSP push · MJPEG LAN preview
                                    └──▶ SharedFrameTransport (versioned, backpressure) ──▶ :xposed hook in allowed apps
 ```

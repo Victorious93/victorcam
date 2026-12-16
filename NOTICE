@@ -35,3 +35,24 @@ scripts/victorcam-receive.sh and scripts/victorcam-receive.ps1 call a
 user-installed ffmpeg (LGPL/GPL, https://ffmpeg.org) and, optionally, MediaMTX
 (MIT, https://github.com/bluenviron/mediamtx). Neither is vendored or
 redistributed in this repository.
+
+
+LiteRT (TensorFlow Lite runtime)
+--------------------------------
+The app depends on com.google.ai.edge.litert:litert, copyright Google LLC and
+the TensorFlow authors, licensed under the Apache License, Version 2.0:
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+MediaPipe Selfie Segmentation model
+-----------------------------------
+app/src/main/assets/models/selfie_segmenter.tflite is the MediaPipe Selfie
+Segmentation model by Google (model card: Tingbo Hou, Siargey Pisarchyk,
+Karthik Raveendran; May 6, 2021), licensed under the Apache License,
+Version 2.0. Source:
+
+    https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite
+    https://storage.googleapis.com/mediapipe-assets/Model%20Card%20MediaPipe%20Selfie%20Segmentation.pdf
+
+The app ships the full license and attribution alongside the model in
+app/src/main/assets/models/LICENSE.Apache-2.0.txt and NOTICE.txt.
