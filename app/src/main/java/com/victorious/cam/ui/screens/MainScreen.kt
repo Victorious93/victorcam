@@ -349,6 +349,7 @@ fun MainScreen(
         OutlinedButton(onClick = onOpenPhoneCamera, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.phone_camera_open))
         }
+        com.victorious.cam.streamout.StreamOutPanel()
         OutlinedButton(onClick = onOpenScrcpySetup, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.scrcpy_setup_open))
         }
