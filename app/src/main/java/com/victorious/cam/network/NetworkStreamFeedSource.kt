@@ -5,6 +5,7 @@ import android.net.Uri
 import com.victorious.cam.feed.FeedSource
 import com.victorious.cam.feed.FeedSourceKind
 import com.victorious.cam.feed.toDefaultId
+import com.victorious.cam.controller.PausableFeedSource
 import com.victorious.cam.pipeline.FeedPlayer
 import com.victorious.cam.pipeline.FramePipeline
 
@@ -20,7 +21,7 @@ class NetworkStreamFeedSource(
     private val context: Context? = null,
     private var url: String? = null,
     private var ndiGateway: Map<String, String> = emptyMap()
-) : FeedSource {
+) : FeedSource, PausableFeedSource {
     override val id: String = FeedSourceKind.NETWORK_STREAM.toDefaultId()
     override val displayName: String = "Network stream"
     override val description: String =
@@ -73,6 +74,9 @@ class NetworkStreamFeedSource(
         player?.stop()
         active = false
     }
+
+    override fun pause() { player?.pause() }
+    override fun resume() { player?.resume() }
 
     override fun isActive(): Boolean = active
     override fun statusLine(): String =

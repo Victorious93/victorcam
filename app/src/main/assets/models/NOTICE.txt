@@ -1,0 +1,11 @@
+MediaPipe Selfie Segmentation — General (256 × 256)
+Model by Tingbo Hou, Siargey Pisarchyk, and Karthik Raveendran, Google (2021).
+Distributed unmodified under the Apache License, Version 2.0. The full
+license is included in LICENSE.Apache-2.0.txt in this directory.
+
+Official asset:
+https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite
+SHA-256: 191ac9529ae506ee0beefa6b2c945a172dab9d07d1e802a290a4e4038226658b
+
+Model card:
+https://storage.googleapis.com/mediapipe-assets/Model%20Card%20MediaPipe%20Selfie%20Segmentation.pdf

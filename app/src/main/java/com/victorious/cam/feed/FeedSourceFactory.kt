@@ -1,6 +1,7 @@
 package com.victorious.cam.feed
 
 import android.content.Context
+import com.victorious.cam.camera.PhoneCameraFeedSource
 import com.victorious.cam.network.NetworkStreamFeedSource
 import com.victorious.cam.pipeline.FramePipeline
 import com.victorious.cam.scrcpy.ScrcpyFeedSource
@@ -14,7 +15,8 @@ object FeedSourceFactory {
         ScreenRegionFeedSource(context),
         NetworkStreamFeedSource(context),
         ScrcpyFeedSource(ScrcpyVideoSource.CAMERA),
-        ScrcpyFeedSource(ScrcpyVideoSource.DISPLAY)
+        ScrcpyFeedSource(ScrcpyVideoSource.DISPLAY),
+        PhoneCameraFeedSource(context)
     )
 
     fun create(kind: FeedSourceKind, context: Context? = null): FeedSource = when (kind) {
@@ -25,6 +27,7 @@ object FeedSourceFactory {
         FeedSourceKind.NETWORK_STREAM -> NetworkStreamFeedSource(context)
         FeedSourceKind.SCRCPY_CAMERA -> ScrcpyFeedSource(ScrcpyVideoSource.CAMERA)
         FeedSourceKind.SCRCPY_SCREEN_MIRROR -> ScrcpyFeedSource(ScrcpyVideoSource.DISPLAY)
+        FeedSourceKind.PHONE_CAMERA -> PhoneCameraFeedSource(context)
         FeedSourceKind.MULTI_FEED_MIX ->
             error("MULTI_FEED_MIX is produced by MultiFeedMixer, not FeedSourceFactory")
     }
