@@ -111,6 +111,10 @@ dependencies {
 
     implementation("androidx.work:work-runtime-ktx:2.9.1")
 
+    // Stream-out (RTMP / SRT / RTSP push): RootEncoder by pedroSG94, Apache-2.0. See NOTICE.
+    // 2.6.1 is the newest release built with Kotlin 2.1 metadata, which this project's Kotlin 2.0.21 can read.
+    implementation("com.github.pedroSG94.RootEncoder:library:2.6.1")
+
     // Room feed library
     val room = "2.6.1"
     implementation("androidx.room:room-runtime:$room")
