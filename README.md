@@ -33,10 +33,11 @@ An OBS-style **virtual camera feed** for Android (Camera2 / CameraX consumers). 
 | Looping clip | ExoPlayer `REPEAT_MODE_ONE` |
 | Screen region | MediaProjection + foreground service + crop rectangle |
 | Network stream | RTSP / HTTP(S) / HLS / RTMP; SRT as MPEG-TS over UDP; NDI-over-RTP fallback |
+| Phone camera | This phone's front or back camera through CameraX, with resolution, fps, torch and tap-to-focus. Picture-in-picture with an image, video or the screen (camera over media or media over camera; drag and pinch the window). See [docs/PHONE_CAMERA.md](docs/PHONE_CAMERA.md). |
 | Multi-feed picture-in-picture | `MultiFeedMixer` composes two or more sources into the pipeline, overlays and recorder |
 | Phone camera / screen via scrcpy (optional, off by default) | Linux PC helper: scrcpy 2.x `--video-source=camera` or `display` plus v4l2loopback. Does **not** feed the on-device pipeline. See [docs/SCRCPY.md](docs/SCRCPY.md). |
 
-Overlays (text, logo, timestamp) are composited onto frames. Feed presets persist in Room. `CaptureHandlerActivity` handles the `IMAGE_CAPTURE`, `VIDEO_CAPTURE` and `STILL_IMAGE_CAMERA` camera intents. Stills come back as real JPEG files (to `EXTRA_OUTPUT` or a FileProvider Uri), and "Use current VictorCam feed frame" returns the live feed frame. `VIDEO_CAPTURE` records an MP4 clip from the live feed (no audio), with duration and size limits and a user stop. See [docs/CAMERA_INTENT.md](docs/CAMERA_INTENT.md). The code also contains recording, scheduling, backup and a read-only VictorLaunch fleet theme client.
+Overlays (text, logo, timestamp) are composited onto frames. Feed presets persist in Room. `CaptureHandlerActivity` handles the `IMAGE_CAPTURE`, `VIDEO_CAPTURE` and `STILL_IMAGE_CAMERA` camera intents. Stills come back as real JPEG files (to `EXTRA_OUTPUT` or a FileProvider Uri), and "Use current VictorCam feed frame" returns the live feed frame. `VIDEO_CAPTURE` records an MP4 clip from the live feed (no audio), with duration and size limits and a user stop. See [docs/CAMERA_INTENT.md](docs/CAMERA_INTENT.md). A live controller (floating bubble, Quick Settings tile, notification action and five quick presets) pauses, blanks or switches the feed while another app is in front; see [docs/LIVE_CONTROLLER.md](docs/LIVE_CONTROLLER.md). The code also contains recording, scheduling, backup and a read-only VictorLaunch fleet theme client.
 
 ### Stream out (RTMP / SRT / RTSP) and local preview
 

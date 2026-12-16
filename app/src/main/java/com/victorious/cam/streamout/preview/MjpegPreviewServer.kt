@@ -28,7 +28,7 @@ class MjpegPreviewServer(
     val token: String = newToken(),
     private val maxFps: Int = 15,
     private val maxClients: Int = 4,
-    private val bindAddress: InetAddress? = null
+    private val bindAddress: InetAddress
 ) {
     private val running = AtomicBoolean(false)
     private val clients = AtomicInteger(0)

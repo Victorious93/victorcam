@@ -2,6 +2,7 @@ package com.victorious.cam.feed
 
 import android.content.Context
 import android.net.Uri
+import com.victorious.cam.controller.PausableFeedSource
 import com.victorious.cam.pipeline.FeedPlayer
 import com.victorious.cam.pipeline.FramePipeline
 
@@ -10,7 +11,7 @@ class LoopingClipFeedSource(
     private val context: Context? = null,
     private var uri: String? = null,
     private var loopCount: Int = Int.MAX_VALUE
-) : FeedSource {
+) : FeedSource, PausableFeedSource {
     override val id: String = FeedSourceKind.LOOPING_CLIP.toDefaultId()
     override val displayName: String = "Looping clip"
     override val description: String =
@@ -53,6 +54,9 @@ class LoopingClipFeedSource(
         player?.stop()
         active = false
     }
+
+    override fun pause() { player?.pause() }
+    override fun resume() { player?.resume() }
 
     override fun isActive(): Boolean = active
     override fun statusLine(): String =

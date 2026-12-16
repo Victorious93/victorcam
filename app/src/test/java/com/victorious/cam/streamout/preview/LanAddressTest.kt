@@ -22,6 +22,11 @@ class LanAddressTest {
         assertNull(LanAddress.pick(listOf(c("lo", "127.0.0.1", loop = true), c("wlan0", "8.8.8.8"))))
     }
 
+    @Test fun refusesCellularAndTunnelOnly() {
+        assertNull(LanAddress.pick(listOf(c("rmnet0", "100.64.1.2"), c("tun0", "10.0.0.4"))))
+        assertFalse(LanAddress.isPrivateIpv4("x.192.168.1.1"))
+    }
+
     @Test fun privateRanges() {
         assertTrue(LanAddress.isPrivateIpv4("10.0.0.1"))
         assertTrue(LanAddress.isPrivateIpv4("172.16.0.1"))

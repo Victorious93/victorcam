@@ -9,19 +9,23 @@ object LanAddress {
 
     /** Prefers Wi-Fi/Ethernet private IPv4 (wlan, eth, ap, rndis for USB tethering); never loopback. */
     fun pick(candidates: List<Candidate>): String? {
-        val usable = candidates.filter { it.isUp && !it.isLoopback && isPrivateIpv4(it.address) }
-        fun rank(c: Candidate): Int = when {
+        fun rank(c: Candidate): Int? = when {
             c.interfaceName.startsWith("wlan") -> 0
             c.interfaceName.startsWith("eth") -> 1
             c.interfaceName.startsWith("ap") || c.interfaceName.startsWith("swlan") -> 2
             c.interfaceName.startsWith("rndis") || c.interfaceName.startsWith("usb") -> 3
-            else -> 4
+            else -> null
         }
-        return usable.minByOrNull { rank(it) }?.address
+        return candidates.mapNotNull { c ->
+            val preference = rank(c)
+            if (preference != null && c.isUp && !c.isLoopback && isPrivateIpv4(c.address)) {
+                preference to c.address
+            } else null
+        }.minByOrNull { it.first }?.second
     }
 
     fun isPrivateIpv4(address: String): Boolean {
-        val parts = address.split('.').mapNotNull { it.toIntOrNull() }
+        val parts = address.split('.').map { it.toIntOrNull() ?: return false }
         if (parts.size != 4 || parts.any { it !in 0..255 }) return false
         return parts[0] == 10 ||
             (parts[0] == 172 && parts[1] in 16..31) ||
