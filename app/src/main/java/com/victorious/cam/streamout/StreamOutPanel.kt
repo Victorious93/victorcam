@@ -138,6 +138,10 @@ fun StreamOutPanel(modifier: Modifier = Modifier) {
             ToggleRow(stringResource(R.string.stream_out_preview), preview.running) { on ->
                 if (on) StreamOutController.startPreview(context) else StreamOutController.stopPreview()
             }
+            Text(
+                "Preview is unencrypted. Use a trusted private network and keep the link private.",
+                style = MaterialTheme.typography.bodySmall
+            )
             preview.urls?.let { urls ->
                 SelectionContainer { Text(urls.page, style = MaterialTheme.typography.bodySmall) }
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {

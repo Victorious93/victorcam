@@ -17,6 +17,7 @@ import com.victorious.cam.streamout.preview.PreviewUrls
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import java.net.InetAddress
 
 /** State of the optional local MJPEG preview. */
 data class LocalPreviewState(val running: Boolean = false, val urls: PreviewUrls? = null, val error: String? = null)
@@ -100,24 +101,30 @@ object StreamOutController {
     /** Starts the local MJPEG preview on [port]. Returns an error message or null. */
     fun startPreview(context: Context, port: Int = MjpegPreviewServer.DEFAULT_PORT): String? {
         if (previewServer?.isRunning == true) return null
+        val host = LanAddress.current()
+        if (host == null) {
+            val message = "No private Wi-Fi, Ethernet or USB tether address found"
+            _preview.value = LocalPreviewState(error = message)
+            return message
+        }
         appContext = context.applicationContext
         val jpeg = LiveFeedJpeg()
-        val server = MjpegPreviewServer(jpegFrame = { jpeg.current() })
+        val server = MjpegPreviewServer(jpegFrame = { jpeg.current() }, bindAddress = InetAddress.getByName(host))
         return try {
             val bound = server.start(port)
             previewServer = server
-            val host = LanAddress.current()
             _preview.value = LocalPreviewState(
                 running = true,
-                urls = MjpegProtocol.urls(host ?: "127.0.0.1", bound, server.token),
-                error = if (host == null) "No Wi-Fi address found; connect to Wi-Fi or enable USB tethering" else null
+                urls = MjpegProtocol.urls(host, bound, server.token)
             )
             StreamOutService.sync(context.applicationContext)
             null
-        } catch (e: Exception) {
-            val msg = "Could not open port " + port + ": " + (e.message ?: e.javaClass.simpleName)
-            _preview.value = LocalPreviewState(error = msg)
-            msg
+        } catch (_: Exception) {
+            server.stop()
+            previewServer = null
+            val message = "Could not start local preview on the selected private interface"
+            _preview.value = LocalPreviewState(error = message)
+            message
         }
     }
 

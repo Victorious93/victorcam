@@ -38,7 +38,7 @@ VictorCam is always the SRT **caller**, so the PC side must be the **listener**;
 
 ### Local preview (no PC software needed)
 
-Turn on **Local preview over Wi-Fi (MJPEG)**. The card shows a link like `http://192.168.1.9:8080/?k=3f9c…`. Open it in a browser or VLC, or add it to OBS (Browser Source with the page link, or Media Source with the MJPEG link and Input Format `mpjpeg`). The `k` key is random per session, so other devices on the Wi-Fi cannot watch without the link. Up to 4 viewers, about 15 fps, long edge 960 px. It is a preview, not a low-latency production feed: use SRT for that.
+Turn on **Local preview over Wi-Fi (MJPEG)**. The card shows a link like `http://192.168.1.9:8080/?k=3f9c…`. Open it in a browser or VLC, or add it to OBS (Browser Source with the page link, or Media Source with the MJPEG link and Input Format `mpjpeg`). The listener binds only to the selected private Wi-Fi, Ethernet, or tether address. If none is available, preview stays off. The link contains a per-session key and both the key and video travel over unencrypted HTTP. Use only a trusted private network; never forward the port or share the link publicly. Up to 4 viewers, about 15 fps, long edge 960 px. It is a preview, not a low-latency production feed: use SRT for that.
 
 ## PC helper
 
