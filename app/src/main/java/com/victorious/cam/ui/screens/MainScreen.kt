@@ -40,6 +40,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.victorious.cam.R
+import com.victorious.cam.controller.FeedBindings
+import com.victorious.cam.controller.LiveController
+import com.victorious.cam.controller.LiveControllerCard
+import com.victorious.cam.controller.LiveControllerHostEffect
+import com.victorious.cam.controller.SourceFields
 import com.victorious.cam.feed.FeedSource
 import com.victorious.cam.feed.FeedSourceFactory
 import com.victorious.cam.feed.ImageFeedSource
@@ -65,7 +70,8 @@ import kotlinx.coroutines.launch
 @Composable
 fun MainScreen(
     onOpenAdvancedHook: () -> Unit = {},
-    onOpenScrcpySetup: () -> Unit = {}
+    onOpenScrcpySetup: () -> Unit = {},
+    onOpenPhoneCamera: () -> Unit = {}
 ) {
     val context = LocalContext.current
     remember { ScrcpyPrefs(context).also { it.restoreToGate() } }
@@ -90,6 +96,24 @@ fun MainScreen(
         FeedLibraryRepository(FeedLibraryDatabase.get(context).presets())
     }
     val presets by repo.observePresets().collectAsState(initial = emptyList())
+
+    // Live controller (bubble, tile, notification): lets it drive this screen's feed while another app is in front.
+    LiveControllerHostEffect(
+        remember {
+            FeedBindings(
+                pipeline = pipeline,
+                sources = sources,
+                getSelected = { selected },
+                setSelected = { selected = it; status = it.statusLine(); error = null },
+                getFields = { SourceFields(mediaUri, networkUrl, cropCsv) },
+                setFields = { mediaUri = it.mediaUri; networkUrl = it.networkUrl; cropCsv = it.cropCsv },
+                getOverlay = { overlay },
+                setOverlay = { overlay = it },
+                applyConfig = { s, f -> applyConfig(s, f.mediaUri, f.networkUrl, f.cropCsv) },
+                onStatus = { st, err -> status = st; error = err }
+            )
+        }
+    )
 
     val projectionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -120,7 +144,7 @@ fun MainScreen(
         val job = scope.launch {
             while (true) {
                 val frame = pipeline.latestFrame()
-                if (frame != null && overlay.anyEnabled()) {
+                if (frame != null && overlay.anyEnabled() && !LiveController.isFrozen()) {
                     val composed = compositor.compose(frame, overlay)
                     pipeline.pushComposited(composed)
                     if (!composed.isRecycled && composed !== frame) composed.recycle()
@@ -244,6 +268,7 @@ fun MainScreen(
                                     is ScreenRegionFeedSource -> "SCREEN_REGION"
                                     is NetworkStreamFeedSource -> "NETWORK_STREAM"
                                     is ScrcpyFeedSource -> current.kind.name
+                                    is com.victorious.cam.camera.PhoneCameraFeedSource -> "PHONE_CAMERA"
                                     else -> "VIDEO_FILE"
                                 },
                                 sourceUri = when (selected) {
@@ -290,6 +315,7 @@ fun MainScreen(
                                     com.victorious.cam.feed.FeedSourceKind.MULTI_FEED_MIX -> "multi_feed_mix"
                                     com.victorious.cam.feed.FeedSourceKind.SCRCPY_CAMERA -> "scrcpy_camera"
                                     com.victorious.cam.feed.FeedSourceKind.SCRCPY_SCREEN_MIRROR -> "scrcpy_screen_mirror"
+                                    com.victorious.cam.feed.FeedSourceKind.PHONE_CAMERA -> "phone_camera"
                                 }
                             }) {
                             null -> error = "Preset source missing"
@@ -320,7 +346,12 @@ fun MainScreen(
             }
         }
 
+        LiveControllerCard()
+
         Spacer(Modifier.height(8.dp))
+        OutlinedButton(onClick = onOpenPhoneCamera, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.phone_camera_open))
+        }
         OutlinedButton(onClick = onOpenScrcpySetup, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.scrcpy_setup_open))
         }
@@ -367,7 +398,7 @@ private fun SourceRow(source: FeedSource, selected: Boolean, onSelect: () -> Uni
     }
 }
 
-private fun applyConfig(
+internal fun applyConfig(
     source: FeedSource,
     mediaUri: String,
     networkUrl: String,
