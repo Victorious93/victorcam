@@ -1,6 +1,6 @@
 # CLAUDE.md — VictorCam
 
-Victorious Framework fleet app. Read this first, then [ARCHITECTURE.md](ARCHITECTURE.md) and [ROADMAP.md](ROADMAP.md). Next build item: ROADMAP C2 (C1, C1b and C1c done). Camera-intent behaviour is in docs/CAMERA_INTENT.md; the phone camera source and PiP scene are in docs/PHONE_CAMERA.md. The live controller (bubble, tile, notification, quick presets) is in `controller/` and docs/LIVE_CONTROLLER.md; new features add quick-preset settings through `PresetSettingsRegistry`. Stream-out and local preview are in docs/STREAM_OUT.md.
+Victorious Framework fleet app. Read this first, then [ARCHITECTURE.md](ARCHITECTURE.md) and [ROADMAP.md](ROADMAP.md). Next build item: ROADMAP C2 (C1, C1b and C1c done). Camera-intent behaviour is in docs/CAMERA_INTENT.md; the phone camera source and PiP scene are in docs/PHONE_CAMERA.md. The live controller (bubble, tile, notification, quick presets) is in `controller/` and docs/LIVE_CONTROLLER.md; new features add quick-preset settings through `PresetSettingsRegistry`. Stream-out and local preview are in docs/STREAM_OUT.md. The effects engine (E2) is in docs/EFFECTS.md.
 
 ## What it is
 
@@ -16,13 +16,14 @@ CI (`.github/workflows/ci.yml`) runs that and packages the optional root module.
 
 ## Where things live
 
-`app/src/main/java/com/victorious/cam/`: `pipeline/`, `feed/`, `network/` (RTMP, SRT over UDP, NDI-over-RTP), `screen/` (MediaProjection), `overlay/`, `record/`, `schedule/`, `library/`, `audio/` (virtual mic), `controller/` (live controller), `scrcpy/` (PC helper setup), `streamout/` (push and local preview), `backup/`, `fleettheme/`, `camera/` (phone camera via CameraX), `scene/` (generic two-layer PiP scene), `ui/`. `xposed/` has `HookGate`, `HookDenylist`, `VictorCamCameraHook`, `SharedFrameTransport`. `module/` is the optional priv-app module; `docs/` covers SRT, NDI, scrcpy and the virtual mic.
+`app/src/main/java/com/victorious/cam/`: `pipeline/`, `feed/`, `network/` (RTMP, SRT over UDP, NDI-over-RTP), `screen/` (MediaProjection), `overlay/`, `record/`, `schedule/`, `library/`, `audio/` (virtual mic), `controller/` (live controller), `scrcpy/` (PC helper setup), `streamout/` (push and local preview), `backup/`, `fleettheme/`, `camera/` (phone camera via CameraX), `scene/` (generic two-layer PiP scene), `effects/` (optional framing, colour, LUT and background segmentation stage), `ui/`. `xposed/` has `HookGate`, `HookDenylist`, `VictorCamCameraHook`, `SharedFrameTransport`. `module/` is the optional priv-app module; `docs/` covers SRT, NDI, scrcpy and the virtual mic.
 
 ## Rules for working here
 
 - Never weaken the hook gate: explicit opt-in, per-app allow list, and `HookDenylist` refusing banking, payment, government-ID and KYC apps. Any change to it needs tests in `HookDenylistTest`.
 - Do not add features that hide root, spoof device integrity or target identity checks. The root module must not either (`module/README.md`).
 - The first-launch disclosure stays mandatory.
+- Effects stay streaming effects: no face swap, face reshaping or anything aimed at liveness or identity checks. New frame stages implement `effects/FrameProcessor` and must not recycle their input.
 - Keep the README's confidence table honest (SRT and NDI are partial).
 - Keep docs true to the code; label claims [Certain], [Likely] or [Guessing].
 - Never log or persist stream keys or SRT passphrases; show `StreamTarget.displayUrl` only.

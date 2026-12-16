@@ -3,6 +3,7 @@ package com.victorious.cam.pipeline
 import android.graphics.Bitmap
 import com.victorious.cam.capture.LiveFeed
 import com.victorious.cam.capture.LiveFrameSource
+import com.victorious.cam.effects.FrameProcessor
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -25,6 +26,22 @@ class FramePipeline(
 ) : LiveFrameSource<Bitmap> {
     private val running = AtomicBoolean(false)
     private val latestBitmap = AtomicReference<Bitmap?>(null)
+
+    /** Last unprocessed source frame, kept only while a [frameProcessor] is set. */
+    private var latestRaw: Bitmap? = null
+    private val rawLock = Any()
+
+    /**
+     * Optional processing stage (the effects engine) applied to every frame a source pushes
+     * through [pushBitmap]. Preview, camera-intent capture and the shared frame transport all
+     * read the processed frame. Null means frames pass through untouched.
+     */
+    @Volatile
+    var frameProcessor: FrameProcessor? = null
+        set(value) {
+            field = value
+            if (value == null) clearRaw()
+        }
 
     /** True once a real source frame (not the blank/placeholder) has been pushed. */
     @Volatile
@@ -86,14 +103,62 @@ class FramePipeline(
         thread = null
         handler = null
         latestBitmap.getAndSet(null)?.takeIf { !it.isRecycled }?.recycle()
+        clearRaw()
     }
 
     fun isRunning(): Boolean = running.get()
 
     /** Push a software-composited / still-image frame for preview and overlay. */
     fun pushBitmap(bitmap: Bitmap) {
+        val processor = frameProcessor
+        if (processor == null) {
+            storeFrame(bitmap)
+        } else {
+            synchronized(rawLock) {
+                val previous = latestRaw
+                latestRaw = bitmap.copy(Bitmap.Config.ARGB_8888, false)
+                if (previous != null && !previous.isRecycled) previous.recycle()
+            }
+            storeProcessed(bitmap, processor)
+        }
+        hasContent = true
+    }
+
+    /**
+     * Push a frame that was built from [latestFrame] (overlays), so it is stored as-is and the
+     * [frameProcessor] is not applied a second time.
+     */
+    fun pushComposited(bitmap: Bitmap) {
         storeFrame(bitmap)
         hasContent = true
+    }
+
+    /**
+     * Re-run [frameProcessor] on the last source frame, so a still image picks up changed
+     * effect settings without the source pushing again. Returns false when there is nothing to
+     * reprocess.
+     */
+    fun reprocess(): Boolean {
+        val processor = frameProcessor ?: return false
+        val raw = synchronized(rawLock) {
+            latestRaw?.takeIf { !it.isRecycled }?.copy(Bitmap.Config.ARGB_8888, false)
+        } ?: return false
+        storeProcessed(raw, processor)
+        if (!raw.isRecycled) raw.recycle()
+        return true
+    }
+
+    private fun storeProcessed(source: Bitmap, processor: FrameProcessor) {
+        val out = FrameProcessor.runSafely(processor, source)
+        storeFrame(out)
+        if (out !== source && !out.isRecycled) out.recycle()
+    }
+
+    private fun clearRaw() {
+        synchronized(rawLock) {
+            latestRaw?.takeIf { !it.isRecycled }?.recycle()
+            latestRaw = null
+        }
     }
 
     private fun storeFrame(bitmap: Bitmap) {
