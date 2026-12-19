@@ -112,7 +112,7 @@ cd victorcam
 
 ## Victorious fleet
 
-VictorCam is part of the [Victorious Framework](https://victorious-framework.pages.dev), a family of Android and PC tools by Don Victor. **Every app works standalone; fleet integrations are optional** and never required.
+VictorCam is part of the [Victorious Framework](https://victorious-framework.pages.dev), a family of Android and PC tools by Team Victorious. **Every app works standalone; fleet integrations are optional** and never required.
 
 Related: [droidcommand-AI](https://github.com/Victorious93/droidcommand-AI) (fleet controller), [VictorLaunch](https://github.com/Victorious93/victorlaunch) (fleet launcher and theme provider), [victorious-fleet](https://github.com/Victorious93/victorious-fleet) (index of all fleet apps). The full roster lives in [victorious-fleet](https://github.com/Victorious93/victorious-fleet), and live status is in [fleet-manifest](https://github.com/Victorious93/fleet-manifest).
 
