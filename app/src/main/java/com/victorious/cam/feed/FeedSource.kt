@@ -45,7 +45,9 @@ enum class FeedSourceKind {
      */
     SCRCPY_SCREEN_MIRROR,
     /** This phone's own camera through CameraX, in VictorCam's process (camera/ package). */
-    PHONE_CAMERA
+    PHONE_CAMERA,
+    /** Another phone running VictorCam in Remote Camera Host mode (remotecam/ package). */
+    REMOTE_CAMERA
 }
 
 fun FeedSourceKind.toDefaultId(): String = when (this) {
@@ -58,4 +60,5 @@ fun FeedSourceKind.toDefaultId(): String = when (this) {
     FeedSourceKind.SCRCPY_CAMERA -> "scrcpy_camera"
     FeedSourceKind.SCRCPY_SCREEN_MIRROR -> "scrcpy_screen_mirror"
     FeedSourceKind.PHONE_CAMERA -> "phone_camera"
+    FeedSourceKind.REMOTE_CAMERA -> "remote_camera"
 }
