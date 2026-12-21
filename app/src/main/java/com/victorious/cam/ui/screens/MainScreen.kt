@@ -71,7 +71,8 @@ import kotlinx.coroutines.launch
 fun MainScreen(
     onOpenAdvancedHook: () -> Unit = {},
     onOpenScrcpySetup: () -> Unit = {},
-    onOpenPhoneCamera: () -> Unit = {}
+    onOpenPhoneCamera: () -> Unit = {},
+    onOpenDevicePass: () -> Unit = {}
 ) {
     val context = LocalContext.current
     remember { ScrcpyPrefs(context).also { it.restoreToGate() } }
@@ -358,6 +359,9 @@ fun MainScreen(
         }
         OutlinedButton(onClick = onOpenAdvancedHook, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.hook_optin_open))
+        }
+        OutlinedButton(onClick = onOpenDevicePass, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.device_pass_open))
         }
     }
 }
