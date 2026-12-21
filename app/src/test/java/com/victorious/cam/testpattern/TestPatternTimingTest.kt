@@ -13,7 +13,7 @@ class TestPatternTimingTest {
         assertEquals(41_666_666L, TestPatternTiming.frameIntervalNanos(24))
         assertEquals(33_333_333L, TestPatternTiming.frameIntervalNanos(30))
         assertEquals(16_666_666L, TestPatternTiming.frameIntervalNanos(60))
-        assertEquals(1_000_000_000L, TestPatternTiming.deadlineNanos(0L, 30L, 30))
+        assertEquals(30L * 33_333_333L, TestPatternTiming.deadlineNanos(0L, 30L, 30))
         assertEquals(5_000L + 30L * 16_666_666L, TestPatternTiming.deadlineNanos(5_000L, 30L, 60))
     }
 
