@@ -71,7 +71,8 @@ import kotlinx.coroutines.launch
 fun MainScreen(
     onOpenAdvancedHook: () -> Unit = {},
     onOpenScrcpySetup: () -> Unit = {},
-    onOpenPhoneCamera: () -> Unit = {}
+    onOpenPhoneCamera: () -> Unit = {},
+    onOpenAudioMixer: () -> Unit = {}
 ) {
     val context = LocalContext.current
     remember { ScrcpyPrefs(context).also { it.restoreToGate() } }
@@ -351,6 +352,9 @@ fun MainScreen(
         Spacer(Modifier.height(8.dp))
         OutlinedButton(onClick = onOpenPhoneCamera, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.phone_camera_open))
+        }
+        OutlinedButton(onClick = onOpenAudioMixer, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.audio_mixer_open))
         }
         com.victorious.cam.streamout.StreamOutPanel()
         OutlinedButton(onClick = onOpenScrcpySetup, modifier = Modifier.fillMaxWidth()) {

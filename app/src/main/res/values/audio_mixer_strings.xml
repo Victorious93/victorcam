@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_mixer_open">Audio Mixer (Mic / Clip / Tone)</string>
+    <string name="audio_mixer_title">Audio Mixer</string>
+    <string name="audio_mixer_subtitle">Multi-channel 16-bit PCM mixer with soft-clipping limiter, live dBFS meters, and capture/stream-out routing.</string>
+    <string name="audio_mixer_back">Back</string>
+    <string name="audio_mixer_engine_start">Start Mixer</string>
+    <string name="audio_mixer_engine_stop">Stop Mixer</string>
+    <string name="audio_mixer_reset">Reset Defaults</string>
+
+    <string name="audio_mixer_mic_perm_missing">Microphone permission is not granted. Mic channel is safely muted; Clip Audio and Test Tone still work.</string>
+    <string name="audio_mixer_mic_perm_grant">Grant Mic Permission</string>
+    <string name="audio_mixer_mic_perm_granted">Microphone permission granted</string>
+
+    <string name="audio_mixer_ch_mic">Microphone</string>
+    <string name="audio_mixer_ch_clip">Clip / Media Audio</string>
+    <string name="audio_mixer_ch_tone">Test Tone / Reference</string>
+    <string name="audio_mixer_ch_master">Master Bus</string>
+
+    <string name="audio_mixer_mute">Mute</string>
+    <string name="audio_mixer_solo">Solo</string>
+    <string name="audio_mixer_noise_gate">Noise Gate</string>
+    <string name="audio_mixer_clip_warn">LIMIT</string>
+
+    <string name="audio_mixer_routing_title">Output Routing</string>
+    <string name="audio_mixer_route_capture">Live Capture / Recording</string>
+    <string name="audio_mixer_route_stream">Stream-Out (RTMP / SRT / RTSP)</string>
+    <string name="audio_mixer_route_monitor">Local Monitor (use headphones to avoid feedback)</string>
+
+    <string name="audio_mixer_tone_silence">Silence</string>
+    <string name="audio_mixer_tone_440">440 Hz</string>
+    <string name="audio_mixer_tone_1k">1 kHz</string>
+
+    <string name="stream_out_audio_none">No audio</string>
+    <string name="stream_out_audio_mic">Mic only</string>
+    <string name="stream_out_audio_mixer">Audio Mixer</string>
+</resources>
