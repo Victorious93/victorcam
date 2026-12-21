@@ -17,7 +17,7 @@ enum class ReportFormat(val label: String, val mimeType: String, val fileExtensi
  */
 object DiagnosticRedactor {
     private val streamUrlWithSecret = Regex(
-        """(?i)(rtmps?|srt|rtsp)://[^\s"']+"""
+        """(?i)(rtmps?|srt|rtsp)://[^\s"'\\]+"""
     )
     private val bearerOrToken = Regex(
         """(?i)(bearer\s+[A-Za-z0-9._\-]+|gh[pousr]_[A-Za-z0-9]{10,}|github_pat_[A-Za-z0-9_]{10,})"""
@@ -26,7 +26,7 @@ object DiagnosticRedactor {
         """(?i)(password|passwd|secret|token|stream[_-]?key|api[_-]?key)\s*[:=]\s*[^\s,;"]+"""
     )
     private val personalStoragePath = Regex(
-        """(/(?:storage/emulated/\d+|sdcard|data/user/\d+|Users/[^/\s]+|home/[^/\s]+)/[^\s,;"]*)"""
+        """(/(?:storage/emulated/\d+|sdcard|data/user/\d+|Users/[^/\s]+|home/[^/\s]+)/[^\s,;"\\]*)"""
     )
     private val macAddress = Regex(
         """(?i)\b([0-9a-f]{2}:){5}[0-9a-f]{2}\b"""
@@ -222,9 +222,10 @@ object DiagnosticReportBuilder {
     }
 
     private fun q(value: String): String {
-        val escaped = buildString(value.length + 2) {
+        val safe = DiagnosticRedactor.redact(value)
+        val escaped = buildString(safe.length + 2) {
             append('"')
-            for (ch in value) {
+            for (ch in safe) {
                 when (ch) {
                     '\\' -> append("\\\\")
                     '"' -> append("\\\"")
