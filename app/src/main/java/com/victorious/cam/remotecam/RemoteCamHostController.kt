@@ -159,7 +159,7 @@ object RemoteCamHostController {
 
     /**
      * Starts Relay-mode hosting: pushes Phone A's camera to a user-provided SRT/RTSP/RTMP relay
-     * (such as MediaMTX on Don's Ubuntu PC) via [StreamOutController] and generates a pairing code
+     * (such as MediaMTX on Victorious's Ubuntu PC) via [StreamOutController] and generates a pairing code
      * carrying [relayPullUrl] for Phone B.
      */
     suspend fun startRelay(
