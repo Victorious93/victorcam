@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remote_cam_open">Remote Phone Camera (Pair 2 Phones)</string>
+    <string name="remote_cam_title">Remote Phone Camera</string>
+    <string name="remote_cam_back">Back</string>
+    <string name="remote_cam_disclosure">Privacy testing, streaming demos, and user-owned content only. Hosting requires explicit tap to start and shows an active indicator.</string>
+
+    <string name="remote_cam_tab_host">Host (Share Camera)</string>
+    <string name="remote_cam_tab_receive">Receive (Remote Phone)</string>
+
+    <string name="remote_cam_active_badge">REMOTE CAMERA ACTIVE</string>
+    <string name="remote_cam_stop">Stop</string>
+    <string name="remote_cam_stop_hosting">Stop Hosting</string>
+    <string name="remote_cam_start_hosting">Start Hosting Camera</string>
+    <string name="remote_cam_grant_camera">Grant Camera Permission</string>
+
+    <string name="remote_cam_mode_direct">Direct (Wi-Fi / Mesh)</string>
+    <string name="remote_cam_mode_relay">Relay URL (Cell / PC)</string>
+    <string name="remote_cam_select_ip">Host IP Address (Wi-Fi or Victorious Mesh)</string>
+    <string name="remote_cam_no_ip">No private Wi-Fi or Victorious Mesh IP detected. Connect to Wi-Fi, Tailscale/WireGuard, or switch to Relay URL.</string>
+    <string name="remote_cam_refresh_ip">Refresh IPs</string>
+    <string name="remote_cam_port_label">Port</string>
+
+    <string name="remote_cam_relay_push_label">Relay Push URL (Phone A pushes here)</string>
+    <string name="remote_cam_relay_push_hint">e.g. srt://pc-ip:8890?streamid=publish:live/cam</string>
+    <string name="remote_cam_relay_pull_label">Relay Pull URL (Phone B pulls from here)</string>
+    <string name="remote_cam_relay_pull_hint">e.g. srt://pc-ip:8890?streamid=read:live/cam</string>
+
+    <string name="remote_cam_qr_title">Scan or Copy Pairing Code on Phone B</string>
+    <string name="remote_cam_copy_code">Copy Pairing Code</string>
+    <string name="remote_cam_copied">Pairing code copied</string>
+    <string name="remote_cam_session_note">Per-session token expires in 30 minutes and is never saved to disk.</string>
+
+    <string name="remote_cam_paste_label">Pairing Code (victorcam://pair?…)</string>
+    <string name="remote_cam_paste_button">Paste</string>
+    <string name="remote_cam_manual_toggle">Manual Entry (Host IP + Token or Relay URL)</string>
+    <string name="remote_cam_manual_host">Host IP</string>
+    <string name="remote_cam_manual_token">Session Token</string>
+    <string name="remote_cam_manual_relay">Or Relay Pull URL (SRT / RTSP / RTMP)</string>
+    <string name="remote_cam_connect">Connect to Remote Phone</string>
+    <string name="remote_cam_disconnect">Disconnect</string>
+
+    <string name="remote_cam_controls_title">Remote Camera Controls</string>
+    <string name="remote_cam_flip_lens">Flip Lens</string>
+    <string name="remote_cam_torch">Torch</string>
+    <string name="remote_cam_relay_oneway_note">Connected via one-way Relay URL — remote lens/torch controls require Direct (Wi-Fi / Victorious Mesh) mode.</string>
+
+    <string name="remote_cam_notif_channel">Remote Camera Hosting</string>
+    <string name="remote_cam_notif_title">VictorCam Remote Camera Active</string>
+    <string name="remote_cam_notif_text">Sharing this phone\'s camera (%1$s). Tap Stop to end.</string>
+</resources>
