@@ -72,7 +72,9 @@ fun MainScreen(
     onOpenAdvancedHook: () -> Unit = {},
     onOpenScrcpySetup: () -> Unit = {},
     onOpenPhoneCamera: () -> Unit = {},
-    onOpenAudioMixer: () -> Unit = {}
+    onOpenAudioMixer: () -> Unit = {},
+    onOpenRemoteCamera: () -> Unit = {},
+    onOpenDevicePass: () -> Unit = {}
 ) {
     val context = LocalContext.current
     remember { ScrcpyPrefs(context).also { it.restoreToGate() } }
@@ -270,6 +272,7 @@ fun MainScreen(
                                     is NetworkStreamFeedSource -> "NETWORK_STREAM"
                                     is ScrcpyFeedSource -> current.kind.name
                                     is com.victorious.cam.camera.PhoneCameraFeedSource -> "PHONE_CAMERA"
+                                    is com.victorious.cam.remotecam.RemoteCameraFeedSource -> "REMOTE_CAMERA"
                                     else -> "VIDEO_FILE"
                                 },
                                 sourceUri = when (selected) {
@@ -317,6 +320,7 @@ fun MainScreen(
                                     com.victorious.cam.feed.FeedSourceKind.SCRCPY_CAMERA -> "scrcpy_camera"
                                     com.victorious.cam.feed.FeedSourceKind.SCRCPY_SCREEN_MIRROR -> "scrcpy_screen_mirror"
                                     com.victorious.cam.feed.FeedSourceKind.PHONE_CAMERA -> "phone_camera"
+                                    com.victorious.cam.feed.FeedSourceKind.REMOTE_CAMERA -> "remote_camera"
                                 }
                             }) {
                             null -> error = "Preset source missing"
@@ -356,12 +360,18 @@ fun MainScreen(
         OutlinedButton(onClick = onOpenAudioMixer, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.audio_mixer_open))
         }
+        OutlinedButton(onClick = onOpenRemoteCamera, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.remote_cam_open))
+        }
         com.victorious.cam.streamout.StreamOutPanel()
         OutlinedButton(onClick = onOpenScrcpySetup, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.scrcpy_setup_open))
         }
         OutlinedButton(onClick = onOpenAdvancedHook, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.hook_optin_open))
+        }
+        OutlinedButton(onClick = onOpenDevicePass, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.device_pass_open))
         }
     }
 }
