@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scene_composer_open">Scene Composer &amp; Stand-by Scenes</string>
+    <string name="scene_composer_title">Scene Composer</string>
+    <string name="scene_composer_subtitle">Multi-layer text banners, live clock/handle watermarks, logo badges, and one-tap stand-by hold cards.</string>
+    <string name="scene_composer_back">Back</string>
+    <string name="scene_composer_reset">Reset</string>
+
+    <string name="scene_composer_preview_title">Live Scene Preview</string>
+    <string name="scene_composer_preview_hint">Drag on the preview to reposition the selected overlay layer.</string>
+    <string name="scene_composer_status_standby">STAND-BY ACTIVE</string>
+    <string name="scene_composer_status_live">LIVE FEED</string>
+
+    <string name="scene_composer_standby_title">One-Tap Stand-by</string>
+    <string name="scene_composer_standby_live">Live</string>
+    <string name="scene_composer_standby_brb">BRB</string>
+    <string name="scene_composer_standby_starting">Starting Soon</string>
+    <string name="scene_composer_standby_privacy">Privacy Hold</string>
+    <string name="scene_composer_standby_custom">Custom</string>
+    <string name="scene_composer_return_live">Return to Live Feed</string>
+    <string name="scene_composer_standby_headline">Headline</string>
+    <string name="scene_composer_standby_subtitle">Subtitle</string>
+    <string name="scene_composer_standby_countdown">Countdown Timer</string>
+    <string name="scene_composer_standby_show_ring">Show Victorious Neon Ring / Logo</string>
+
+    <string name="scene_composer_layers_title">Overlay Layers</string>
+    <string name="scene_composer_overlays_enabled">Enable Overlays on Live Feed</string>
+    <string name="scene_composer_add_banner">+ Text Banner</string>
+    <string name="scene_composer_add_clock">+ Clock / Handle</string>
+    <string name="scene_composer_add_badge">+ Logo Badge</string>
+    <string name="scene_composer_no_layers">No overlay layers yet. Tap a button above to add a text banner, live clock, or logo badge.</string>
+
+    <string name="scene_composer_layer_up">Up</string>
+    <string name="scene_composer_layer_down">Down</string>
+    <string name="scene_composer_layer_show">Show</string>
+    <string name="scene_composer_layer_hide">Hide</string>
+    <string name="scene_composer_layer_delete">Remove</string>
+
+    <string name="scene_composer_inspector_title">Edit Selected Layer</string>
+    <string name="scene_composer_field_title">Banner Title</string>
+    <string name="scene_composer_field_subtitle">Banner Subtitle</string>
+    <string name="scene_composer_field_handle">Handle / Watermark Text</string>
+    <string name="scene_composer_field_show_clock">Show Live Clock</string>
+    <string name="scene_composer_field_pick_image">Pick Local Image</string>
+    <string name="scene_composer_field_use_ring">Use Victorious Neon Ring</string>
+    <string name="scene_composer_field_x">Position X</string>
+    <string name="scene_composer_field_y">Position Y</string>
+    <string name="scene_composer_field_scale">Scale</string>
+    <string name="scene_composer_field_opacity">Opacity</string>
+    <string name="scene_composer_field_pill_opacity">Background Pill Opacity</string>
+    <string name="scene_composer_field_corner_radius">Corner Radius</string>
+    <string name="scene_composer_field_corner">Corner Anchor</string>
+    <string name="scene_composer_field_accent">Accent Colour</string>
+
+    <string name="scene_composer_disclosure">For privacy hold, streaming demos, and user-owned content only. Scenes are saved automatically and included in Live Controller quick presets.</string>
+</resources>
