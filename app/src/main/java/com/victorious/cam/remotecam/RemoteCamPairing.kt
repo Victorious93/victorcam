@@ -81,7 +81,7 @@ object RemoteCamPairing {
 
     private val ALLOWED_RELAY_SCHEMES = setOf("rtsp", "rtsps", "rtmp", "rtmps", "srt", "http", "https")
     private val TOKEN_REGEX = Regex("^[A-Za-z0-9_-]{16,128}$")
-    private val HOST_REGEX = Regex("^[A-Za-z0-9.:\[\]-]{1,253}$")
+    private val HOST_REGEX = Regex("""^[A-Za-z0-9.:\[\]-]{1,253}$""")
 
     /** Generates a 192-bit URL-safe session token (32 chars). Never persist to disk. */
     fun generateSessionToken(random: SecureRandom = SecureRandom()): String {
@@ -187,10 +187,10 @@ object RemoteCamPairing {
     fun redactUrl(raw: String): String {
         var out = raw
         // Redact user:pass@ in authority
-        out = out.replace(Regex("([a-zA-Z][a-zA-Z0-9+.-]*://)([^/@\s]+)@"), "$1***@")
+        out = out.replace(Regex("""([a-zA-Z][a-zA-Z0-9+.-]*://)([^/@\s]+)@"""), "$1***@")
         // Redact sensitive query params: t, k, token, passphrase, key, password, secret
         out = out.replace(
-            Regex("([?&](?:t|k|token|passphrase|key|password|secret)=)[^&\s]+", RegexOption.IGNORE_CASE),
+            Regex("""([?&](?:t|k|token|passphrase|key|password|secret)=)[^&\s]+""", RegexOption.IGNORE_CASE),
             "$1***"
         )
         return out
