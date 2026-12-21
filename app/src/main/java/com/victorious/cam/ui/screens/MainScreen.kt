@@ -71,7 +71,8 @@ import kotlinx.coroutines.launch
 fun MainScreen(
     onOpenAdvancedHook: () -> Unit = {},
     onOpenScrcpySetup: () -> Unit = {},
-    onOpenPhoneCamera: () -> Unit = {}
+    onOpenPhoneCamera: () -> Unit = {},
+    onOpenRemoteCamera: () -> Unit = {}
 ) {
     val context = LocalContext.current
     remember { ScrcpyPrefs(context).also { it.restoreToGate() } }
@@ -269,6 +270,7 @@ fun MainScreen(
                                     is NetworkStreamFeedSource -> "NETWORK_STREAM"
                                     is ScrcpyFeedSource -> current.kind.name
                                     is com.victorious.cam.camera.PhoneCameraFeedSource -> "PHONE_CAMERA"
+                                    is com.victorious.cam.remotecam.RemoteCameraFeedSource -> "REMOTE_CAMERA"
                                     else -> "VIDEO_FILE"
                                 },
                                 sourceUri = when (selected) {
@@ -316,6 +318,7 @@ fun MainScreen(
                                     com.victorious.cam.feed.FeedSourceKind.SCRCPY_CAMERA -> "scrcpy_camera"
                                     com.victorious.cam.feed.FeedSourceKind.SCRCPY_SCREEN_MIRROR -> "scrcpy_screen_mirror"
                                     com.victorious.cam.feed.FeedSourceKind.PHONE_CAMERA -> "phone_camera"
+                                    com.victorious.cam.feed.FeedSourceKind.REMOTE_CAMERA -> "remote_camera"
                                 }
                             }) {
                             null -> error = "Preset source missing"
@@ -351,6 +354,9 @@ fun MainScreen(
         Spacer(Modifier.height(8.dp))
         OutlinedButton(onClick = onOpenPhoneCamera, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.phone_camera_open))
+        }
+        OutlinedButton(onClick = onOpenRemoteCamera, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.remote_cam_open))
         }
         com.victorious.cam.streamout.StreamOutPanel()
         OutlinedButton(onClick = onOpenScrcpySetup, modifier = Modifier.fillMaxWidth()) {

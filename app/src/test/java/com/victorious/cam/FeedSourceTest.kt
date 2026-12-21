@@ -7,6 +7,7 @@ import com.victorious.cam.feed.LoopingClipFeedSource
 import com.victorious.cam.feed.ScreenRegionFeedSource
 import com.victorious.cam.feed.VideoFileFeedSource
 import com.victorious.cam.network.NetworkStreamFeedSource
+import com.victorious.cam.remotecam.RemoteCameraFeedSource
 import com.victorious.cam.scrcpy.ScrcpyFeedSource
 import com.victorious.cam.pipeline.FramePipeline
 import kotlinx.coroutines.test.runTest
@@ -18,9 +19,9 @@ import org.junit.Test
 class FeedSourceTest {
 
     @Test
-    fun factoryCreatesEightSources() {
+    fun factoryCreatesNineSources() {
         val all = FeedSourceFactory.all(context = null)
-        assertEquals(8, all.size)
+        assertEquals(9, all.size)
         assertEquals(
             setOf(
                 "video_file",
@@ -30,7 +31,8 @@ class FeedSourceTest {
                 "network_stream",
                 "scrcpy_camera",
                 "scrcpy_screen_mirror",
-                "phone_camera"
+                "phone_camera",
+                "remote_camera"
             ),
             all.map { it.id }.toSet()
         )
@@ -100,5 +102,6 @@ class FeedSourceTest {
         assertTrue(FeedSourceFactory.create(FeedSourceKind.NETWORK_STREAM) is NetworkStreamFeedSource)
         assertTrue(FeedSourceFactory.create(FeedSourceKind.SCRCPY_CAMERA) is ScrcpyFeedSource)
         assertTrue(FeedSourceFactory.create(FeedSourceKind.SCRCPY_SCREEN_MIRROR) is ScrcpyFeedSource)
+        assertTrue(FeedSourceFactory.create(FeedSourceKind.REMOTE_CAMERA) is RemoteCameraFeedSource)
     }
 }
