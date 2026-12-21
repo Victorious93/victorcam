@@ -59,17 +59,17 @@ fun StreamOutPanel(modifier: Modifier = Modifier) {
     var url by remember { mutableStateOf("") }
     var showUrl by rememberSaveable { mutableStateOf(false) }
     var quality by rememberSaveable { mutableStateOf(StreamQuality.HD_720) }
-    var mic by rememberSaveable { mutableStateOf(false) }
+    var audioMode by rememberSaveable { mutableStateOf(StreamAudio.NONE) }
     var autoReconnect by rememberSaveable { mutableStateOf(true) }
     var message by remember { mutableStateOf<String?>(null) }
 
-    fun startNow(withMic: Boolean) {
+    fun startNow(audio: StreamAudio) {
         when (val parsed = StreamTargetParser.parse(url)) {
             is TargetParse.Error -> message = parsed.message
             is TargetParse.Ok -> {
                 val settings = StreamOutSettings.from(
                     quality,
-                    audio = if (withMic) StreamAudio.MICROPHONE else StreamAudio.NONE,
+                    audio = audio,
                     autoReconnect = autoReconnect
                 )
                 message = StreamOutController.start(context, parsed.target, settings)
@@ -78,8 +78,8 @@ fun StreamOutPanel(modifier: Modifier = Modifier) {
     }
 
     val micPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) startNow(true) else {
-            mic = false
+        if (granted) startNow(StreamAudio.MICROPHONE) else {
+            audioMode = StreamAudio.NONE
             message = context.getString(R.string.stream_out_mic_denied)
         }
     }
@@ -115,7 +115,23 @@ fun StreamOutPanel(modifier: Modifier = Modifier) {
                     )
                 }
             }
-            ToggleRow(stringResource(R.string.stream_out_mic), mic, enabled = !state.isActive) { mic = it }
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                FilterChip(
+                    selected = audioMode == StreamAudio.NONE,
+                    onClick = { if (!state.isActive) audioMode = StreamAudio.NONE },
+                    label = { Text(stringResource(R.string.stream_out_audio_none)) }
+                )
+                FilterChip(
+                    selected = audioMode == StreamAudio.MICROPHONE,
+                    onClick = { if (!state.isActive) audioMode = StreamAudio.MICROPHONE },
+                    label = { Text(stringResource(R.string.stream_out_audio_mic)) }
+                )
+                FilterChip(
+                    selected = audioMode == StreamAudio.MIXER,
+                    onClick = { if (!state.isActive) audioMode = StreamAudio.MIXER },
+                    label = { Text(stringResource(R.string.stream_out_audio_mixer)) }
+                )
+            }
             ToggleRow(stringResource(R.string.stream_out_reconnect), autoReconnect, enabled = !state.isActive) { autoReconnect = it }
 
             if (state.isActive) {
@@ -125,8 +141,8 @@ fun StreamOutPanel(modifier: Modifier = Modifier) {
             } else {
                 Button(
                     onClick = {
-                        val needsMic = mic && ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED
-                        if (needsMic) micPermission.launch(Manifest.permission.RECORD_AUDIO) else startNow(mic)
+                        val needsMic = audioMode == StreamAudio.MICROPHONE && ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED
+                        if (needsMic) micPermission.launch(Manifest.permission.RECORD_AUDIO) else startNow(audioMode)
                     },
                     modifier = Modifier.fillMaxWidth()
                 ) { Text(stringResource(R.string.stream_out_start)) }
