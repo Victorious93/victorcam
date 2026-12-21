@@ -2,6 +2,7 @@ package com.victorious.cam
 
 import com.victorious.cam.feed.FeedSourceFactory
 import com.victorious.cam.feed.FeedSourceKind
+import com.victorious.cam.feed.toDefaultId
 import com.victorious.cam.feed.ImageFeedSource
 import com.victorious.cam.feed.LoopingClipFeedSource
 import com.victorious.cam.feed.ScreenRegionFeedSource
@@ -19,9 +20,9 @@ import org.junit.Test
 class FeedSourceTest {
 
     @Test
-    fun factoryCreatesNineSources() {
+    fun factoryCreatesTenSources() {
         val all = FeedSourceFactory.all(context = null)
-        assertEquals(9, all.size)
+        assertEquals(10, all.size)
         assertEquals(
             setOf(
                 "video_file",
@@ -32,7 +33,8 @@ class FeedSourceTest {
                 "scrcpy_camera",
                 "scrcpy_screen_mirror",
                 "phone_camera",
-                "remote_camera"
+                "remote_camera",
+                "test_pattern"
             ),
             all.map { it.id }.toSet()
         )
@@ -103,5 +105,9 @@ class FeedSourceTest {
         assertTrue(FeedSourceFactory.create(FeedSourceKind.SCRCPY_CAMERA) is ScrcpyFeedSource)
         assertTrue(FeedSourceFactory.create(FeedSourceKind.SCRCPY_SCREEN_MIRROR) is ScrcpyFeedSource)
         assertTrue(FeedSourceFactory.create(FeedSourceKind.REMOTE_CAMERA) is RemoteCameraFeedSource)
+        assertTrue(
+            FeedSourceFactory.create(FeedSourceKind.TEST_PATTERN) is com.victorious.cam.testpattern.TestPatternFeedSource
+        )
+        assertEquals("test_pattern", FeedSourceKind.TEST_PATTERN.toDefaultId())
     }
 }
