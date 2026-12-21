@@ -272,7 +272,7 @@ class TestPatternRenderer {
         val GRID_LINE = 0xFF33405E.toInt()
         val NEON_CYAN = 0xFF00E5FF.toInt()
         val NEON_MAGENTA = 0xFFFF2BD6.toInt()
-        val HUD_BG = 0xE0000000.toInt()
+        val HUD_BG = 0xFF000000.toInt()
     }
 }
 
