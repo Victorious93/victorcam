@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pass_open">Device-pass self-test &amp; diagnostics</string>
+    <string name="device_pass_title">Device-pass &amp; Diagnostics</string>
+    <string name="device_pass_back">Back</string>
+    <string name="device_pass_disclosure">VictorCam is for privacy testing, streaming demos, and user-owned content only. Diagnostic exports automatically redact stream URLs, tokens, and personal file paths.</string>
+    <string name="device_pass_profile_heading">Current device profile</string>
+    <string name="device_pass_selftest_heading">On-device self-test suite</string>
+    <string name="device_pass_run_all">Run all checks</string>
+    <string name="device_pass_running">Running…</string>
+    <string name="device_pass_idle_hint">Runs 7 read-only / loopback checks across Camera2/CameraX, MediaCodec H.264/AAC, Effects + ImageReader, Storage/MediaStore, Permissions, KYC safety gate, and LAN interface.</string>
+    <string name="device_pass_running_check">Check %1$d of %2$d: %3$s</string>
+    <string name="device_pass_compat_heading">Compatibility matrix (this device)</string>
+    <string name="device_pass_show_tiers">API 26–36 tiers</string>
+    <string name="device_pass_hide_tiers">Hide API tiers</string>
+    <string name="device_pass_api_tiers_heading">Android API 26–36 compatibility tiers</string>
+    <string name="device_pass_export_heading">Export diagnostic report</string>
+    <string name="device_pass_export_privacy_note">Safe to share: stream keys, tokens, personal paths, and raw MACs are stripped, and LAN IPs are masked.</string>
+    <string name="device_pass_copy">Copy to clipboard</string>
+    <string name="device_pass_share">Share / Export</string>
+    <string name="device_pass_share_chooser">Share VictorCam diagnostic report</string>
+    <string name="device_pass_copied">Copied %1$s report to clipboard.</string>
+</resources>
