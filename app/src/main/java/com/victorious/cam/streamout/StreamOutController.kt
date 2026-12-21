@@ -10,6 +10,8 @@ import com.pedro.encoder.input.sources.audio.MicrophoneSource
 import com.pedro.encoder.input.sources.audio.NoAudioSource
 import com.pedro.library.generic.GenericStream
 import com.pedro.srt.srt.packets.control.handshake.EncryptionType
+import com.victorious.cam.audio.mixer.AudioMixerController
+import com.victorious.cam.audio.mixer.MixerAudioSource
 import com.victorious.cam.streamout.preview.LanAddress
 import com.victorious.cam.streamout.preview.MjpegPreviewServer
 import com.victorious.cam.streamout.preview.MjpegProtocol
@@ -44,7 +46,7 @@ object StreamOutController {
     private var previewServer: MjpegPreviewServer? = null
     private val retryRunnable = Runnable { dispatch(StreamEvent.RetryDue) }
 
-    val usesMicrophone: Boolean get() = _state.value.isActive && settings.audio == StreamAudio.MICROPHONE
+    val usesMicrophone: Boolean get() = _state.value.isActive && (settings.audio == StreamAudio.MICROPHONE || (settings.audio == StreamAudio.MIXER && AudioMixerController.isAnyMicActive()))
 
     private val checker = object : ConnectChecker {
         override fun onConnectionStarted(url: String) {}
@@ -68,7 +70,11 @@ object StreamOutController {
         this.target = target
         val st = settings.validated()
         this.settings = st
-        val audio: AudioSource = if (st.audio == StreamAudio.MICROPHONE) MicrophoneSource() else NoAudioSource()
+        val audio: AudioSource = when (st.audio) {
+            StreamAudio.MICROPHONE -> MicrophoneSource()
+            StreamAudio.MIXER -> MixerAudioSource(ctx)
+            StreamAudio.NONE -> NoAudioSource()
+        }
         val s = try {
             GenericStream(ctx, checker, LiveFeedVideoSource(), audio)
         } catch (e: Exception) {

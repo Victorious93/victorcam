@@ -72,6 +72,7 @@ fun MainScreen(
     onOpenAdvancedHook: () -> Unit = {},
     onOpenScrcpySetup: () -> Unit = {},
     onOpenPhoneCamera: () -> Unit = {},
+    onOpenAudioMixer: () -> Unit = {},
     onOpenRemoteCamera: () -> Unit = {},
     onOpenDevicePass: () -> Unit = {}
 ) {
@@ -355,6 +356,9 @@ fun MainScreen(
         Spacer(Modifier.height(8.dp))
         OutlinedButton(onClick = onOpenPhoneCamera, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.phone_camera_open))
+        }
+        OutlinedButton(onClick = onOpenAudioMixer, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.audio_mixer_open))
         }
         OutlinedButton(onClick = onOpenRemoteCamera, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.remote_cam_open))

@@ -1,7 +1,7 @@
 package com.victorious.cam.streamout
 
 /** Audio sent with the stream. The live feed itself carries no sound. */
-enum class StreamAudio { NONE, MICROPHONE }
+enum class StreamAudio { NONE, MICROPHONE, MIXER }
 
 /** Picture presets offered in the UI. Bitrates are sane defaults for Wi-Fi to a local PC. */
 enum class StreamQuality(val label: String, val width: Int, val height: Int, val fps: Int, val videoKbps: Int) {

@@ -16,3 +16,4 @@ Victorious Framework · 2026-12-12. One PR per item. Draft PRs only; no release 
 | C3 | Root module flash test | Untested on Magisk, KernelSU, APatch. | Install, boot and uninstall recorded for each. |
 | C4 | SRT via libsrt (optional) | SRT **ingest** is TS over UDP. (SRT **output** already uses RootEncoder's native SRT client, see S1.) | Decide whether to vendor libsrt; if yes, caller and listener modes with tests. |
 | C5 | First release | None published. | Signed release from CI, only when the owner asks. |
+| A6 | Audio mixer (Wave 2A #6), in PR | Multi-channel audio control across live capture and stream-out. | 16-bit PCM mixer (Mic + Clip Audio + Test Tone), soft-clipping limiter, noise gate, dBFS meters, Mute/Solo, capture/stream-out/monitor routing, `PresetSettingsRegistry` integration, neon Compose UI, tests (`docs/AUDIO_MIXER.md`). Needs a device pass (C2). |
