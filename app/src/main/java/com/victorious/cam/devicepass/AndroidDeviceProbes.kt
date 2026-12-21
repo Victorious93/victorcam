@@ -250,7 +250,7 @@ private class FramePipelineLoopbackCheck : SelfTestCheck {
         var output: Bitmap? = null
         var readerOk = false
         try {
-            processor.updateConfig(
+            processor.update(
                 EffectsConfig(
                     enabled = true,
                     contrast = 1.15f,
