@@ -76,7 +76,8 @@ fun MainScreen(
     onOpenAudioMixer: () -> Unit = {},
     onOpenRemoteCamera: () -> Unit = {},
     onOpenDevicePass: () -> Unit = {},
-    onOpenSceneComposer: () -> Unit = {}
+    onOpenSceneComposer: () -> Unit = {},
+    onOpenTestPattern: () -> Unit = {}
 ) {
     val context = LocalContext.current
     remember { ScrcpyPrefs(context).also { it.restoreToGate() } }
@@ -280,6 +281,7 @@ fun MainScreen(
                                     is ScrcpyFeedSource -> current.kind.name
                                     is com.victorious.cam.camera.PhoneCameraFeedSource -> "PHONE_CAMERA"
                                     is com.victorious.cam.remotecam.RemoteCameraFeedSource -> "REMOTE_CAMERA"
+                                    is com.victorious.cam.testpattern.TestPatternFeedSource -> "TEST_PATTERN"
                                     else -> "VIDEO_FILE"
                                 },
                                 sourceUri = when (selected) {
@@ -328,6 +330,7 @@ fun MainScreen(
                                     com.victorious.cam.feed.FeedSourceKind.SCRCPY_SCREEN_MIRROR -> "scrcpy_screen_mirror"
                                     com.victorious.cam.feed.FeedSourceKind.PHONE_CAMERA -> "phone_camera"
                                     com.victorious.cam.feed.FeedSourceKind.REMOTE_CAMERA -> "remote_camera"
+                                    com.victorious.cam.feed.FeedSourceKind.TEST_PATTERN -> "test_pattern"
                                 }
                             }) {
                             null -> error = "Preset source missing"
@@ -382,6 +385,9 @@ fun MainScreen(
         }
         OutlinedButton(onClick = onOpenDevicePass, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.device_pass_open))
+        }
+        OutlinedButton(onClick = onOpenTestPattern, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.test_pattern_open))
         }
     }
 }

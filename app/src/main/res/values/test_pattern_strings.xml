@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="test_pattern_open">QA test pattern</string>
+    <string name="test_pattern_title">QA Test Pattern</string>
+    <string name="test_pattern_back">Back</string>
+    <string name="test_pattern_disclosure">VictorCam is for privacy testing, streaming demos, and user-owned content only. The test pattern is a synthetic diagnostic feed for checking frame rate, scaling, rotation, mirroring, and A/V sync.</string>
+    <string name="test_pattern_activate">Activate Test Pattern Feed</string>
+    <string name="test_pattern_stop">Stop</string>
+    <string name="test_pattern_pause">Pause</string>
+    <string name="test_pattern_resume">Resume</string>
+    <string name="test_pattern_pattern_heading">Pattern</string>
+    <string name="test_pattern_output_heading">Output</string>
+    <string name="test_pattern_resolution">Resolution</string>
+    <string name="test_pattern_fps">Target frame rate</string>
+    <string name="test_pattern_hud_heading">HUD overlay</string>
+    <string name="test_pattern_hud_frame">Frame counter</string>
+    <string name="test_pattern_hud_timestamp">Timestamp (ms)</string>
+    <string name="test_pattern_hud_fps">Measured FPS</string>
+    <string name="test_pattern_hud_resolution">Resolution and aspect ratio</string>
+    <string name="test_pattern_label">Custom label (device or test-case tag)</string>
+    <string name="test_pattern_sync_heading">A/V sync clap</string>
+    <string name="test_pattern_sync_interval">Sync interval</string>
+    <string name="test_pattern_beep">1 kHz beep pulse on each flash</string>
+    <string name="test_pattern_sync_note">The beep plays on this phone\'s speaker. If the audio mixer is running for stream-out or live capture, the beep is also mixed into that audio.</string>
+</resources>
