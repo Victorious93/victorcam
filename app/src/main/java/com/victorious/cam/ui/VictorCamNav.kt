@@ -16,6 +16,7 @@ import com.victorious.cam.ui.screens.PhoneCameraScreen
 import com.victorious.cam.ui.screens.RemoteCameraScreen
 import com.victorious.cam.ui.screens.SceneComposerScreen
 import com.victorious.cam.ui.screens.ScrcpySetupScreen
+import com.victorious.cam.ui.screens.TestPatternScreen
 
 object Routes {
     const val DISCLOSURE = "disclosure"
@@ -27,6 +28,7 @@ object Routes {
     const val REMOTE_CAMERA = "remote_camera"
     const val DEVICE_PASS = "device_pass"
     const val SCENE_COMPOSER = "scene_composer"
+    const val TEST_PATTERN = "test_pattern"
 }
 
 @Composable
@@ -55,7 +57,8 @@ fun VictorCamNav() {
                 onOpenAudioMixer = { nav.navigate(Routes.AUDIO_MIXER) },
                 onOpenRemoteCamera = { nav.navigate(Routes.REMOTE_CAMERA) },
                 onOpenDevicePass = { nav.navigate(Routes.DEVICE_PASS) },
-                onOpenSceneComposer = { nav.navigate(Routes.SCENE_COMPOSER) }
+                onOpenSceneComposer = { nav.navigate(Routes.SCENE_COMPOSER) },
+                onOpenTestPattern = { nav.navigate(Routes.TEST_PATTERN) }
             )
         }
         composable(Routes.ADVANCED_HOOK) {
@@ -78,6 +81,9 @@ fun VictorCamNav() {
         }
         composable(Routes.SCENE_COMPOSER) {
             SceneComposerScreen(onBack = { nav.popBackStack() })
+        }
+        composable(Routes.TEST_PATTERN) {
+            TestPatternScreen(onBack = { nav.popBackStack() })
         }
     }
 }

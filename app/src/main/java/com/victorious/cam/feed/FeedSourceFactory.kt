@@ -7,6 +7,7 @@ import com.victorious.cam.pipeline.FramePipeline
 import com.victorious.cam.remotecam.RemoteCameraFeedSource
 import com.victorious.cam.scrcpy.ScrcpyFeedSource
 import com.victorious.cam.scrcpy.ScrcpyVideoSource
+import com.victorious.cam.testpattern.TestPatternFeedSource
 
 object FeedSourceFactory {
     fun all(context: Context? = null): List<FeedSource> = listOf(
@@ -18,7 +19,8 @@ object FeedSourceFactory {
         ScrcpyFeedSource(ScrcpyVideoSource.CAMERA),
         ScrcpyFeedSource(ScrcpyVideoSource.DISPLAY),
         PhoneCameraFeedSource(context),
-        RemoteCameraFeedSource(context)
+        RemoteCameraFeedSource(context),
+        TestPatternFeedSource(context)
     )
 
     fun create(kind: FeedSourceKind, context: Context? = null): FeedSource = when (kind) {
@@ -31,6 +33,7 @@ object FeedSourceFactory {
         FeedSourceKind.SCRCPY_SCREEN_MIRROR -> ScrcpyFeedSource(ScrcpyVideoSource.DISPLAY)
         FeedSourceKind.PHONE_CAMERA -> PhoneCameraFeedSource(context)
         FeedSourceKind.REMOTE_CAMERA -> RemoteCameraFeedSource(context)
+        FeedSourceKind.TEST_PATTERN -> TestPatternFeedSource(context)
         FeedSourceKind.MULTI_FEED_MIX ->
             error("MULTI_FEED_MIX is produced by MultiFeedMixer, not FeedSourceFactory")
     }
