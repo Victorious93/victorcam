@@ -58,6 +58,7 @@ import com.victorious.cam.network.NetworkStreamFeedSource
 import com.victorious.cam.scrcpy.ScrcpyFeedSource
 import com.victorious.cam.scrcpy.ScrcpyPrefs
 import com.victorious.cam.effects.EffectsController
+import com.victorious.cam.scene.SceneComposerController
 import com.victorious.cam.overlay.OverlayCompositor
 import com.victorious.cam.overlay.OverlayConfig
 import com.victorious.cam.overlay.OverlayPosition
@@ -75,11 +76,17 @@ fun MainScreen(
     onOpenAudioMixer: () -> Unit = {},
     onOpenRemoteCamera: () -> Unit = {},
     onOpenDevicePass: () -> Unit = {},
+    onOpenSceneComposer: () -> Unit = {},
     onOpenTestPattern: () -> Unit = {}
 ) {
     val context = LocalContext.current
     remember { ScrcpyPrefs(context).also { it.restoreToGate() } }
-    val pipeline = remember { FramePipeline().also { EffectsController.get(context).attach(it) } }
+    val pipeline = remember {
+        FramePipeline().also {
+            EffectsController.get(context).attach(it)
+            SceneComposerController.get(context).attach(it)
+        }
+    }
     val sources = remember {
         FeedSourceFactory.all(context).also { FeedSourceFactory.bindAll(it, pipeline) }
     }
@@ -365,6 +372,9 @@ fun MainScreen(
         }
         OutlinedButton(onClick = onOpenRemoteCamera, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.remote_cam_open))
+        }
+        OutlinedButton(onClick = onOpenSceneComposer, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.scene_composer_open))
         }
         com.victorious.cam.streamout.StreamOutPanel()
         OutlinedButton(onClick = onOpenScrcpySetup, modifier = Modifier.fillMaxWidth()) {
