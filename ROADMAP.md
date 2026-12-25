@@ -19,3 +19,10 @@ Victorious Framework · 2026-12-12. One PR per item. Draft PRs only; no release 
 | A6 | Audio mixer (Wave 2A #6), in PR | Multi-channel audio control across live capture and stream-out. | 16-bit PCM mixer (Mic + Clip Audio + Test Tone), soft-clipping limiter, noise gate, dBFS meters, Mute/Solo, capture/stream-out/monitor routing, `PresetSettingsRegistry` integration, neon Compose UI, tests (`docs/AUDIO_MIXER.md`). Needs a device pass (C2). |
 | Q7 | QA / test-pattern mode (Wave 2B #7), in PR | Synthetic diagnostic feed for checking FPS, drops, scaling, rotation, mirroring and A/V sync without a camera. | SMPTE bars, moving grid & bounce, orientation/mirror chart, A/V sync flash + optional 1 kHz beep, 480p-1080p, 15-60 fps, HUD overlays, custom label, pausable feed source, neon Compose screen, tests (`docs/TEST_PATTERN.md`). Needs a device pass (C2). |
 | S8 | Scene composer & stand-by scenes (Wave 2B #8), in PR | Multi-layer overlays and instant privacy/BRB hold cards without switching apps. | Ordered text banner, live clock/handle watermark, and image/logo badge layers; one-tap BRB / Starting Soon (countdown) / Privacy Hold / Custom stand-by cards; `FrameProcessor` pipeline hook; `PresetSettingsRegistry` persistence; neon Compose preview + drag editor; unit tests (`docs/SCENE_COMPOSER.md`). Needs a device pass (C2). |
+
+## Victorious Continuity
+
+Planned under the [shared fleet roadmap](https://github.com/Victorious93/fleet-manifest/blob/main/ROADMAP.md#victorious-continuity). Phase numbers follow the fleet plan.
+
+- [ ] **Phase 4.** Evaluate sharing an owner-selected demo feed with one paired VictorLinux viewer. Start with test patterns. Offer microphone audio separately with explicit local consent for each session. Preserve all identity-verification exclusions.
+- [ ] Show the active recipient and a local stop control. Verify preview alone opens no microphone, denied audio stays silent, and revocation or disconnect stops capture without automatic restart.
