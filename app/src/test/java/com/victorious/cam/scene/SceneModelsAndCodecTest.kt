@@ -16,7 +16,7 @@ class SceneModelsAndCodecTest {
     fun layerCrud_addUpdateToggleRemove() {
         var scene = SceneDefinition.default()
         scene = scene.addLayer(OverlayLayer.textBanner(id = "b1", title = "Intro", subtitle = "Demo"))
-        scene = scene.addLayer(OverlayLayer.clockWatermark(id = "c1", handleText = "@don"))
+        scene = scene.addLayer(OverlayLayer.clockWatermark(id = "c1", handleText = "@alex"))
         assertEquals(2, scene.layers.size)
         assertEquals(listOf("b1", "c1"), scene.orderedLayers().map { it.id })
 
